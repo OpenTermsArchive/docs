@@ -111,6 +111,15 @@ This provides a reference collection for best practices and enables the Open Ter
 
 <!-- GENERATED DOCUMENTATION DO NOT EDIT THIS MANUALLY -->
 {{< refItem
+    name="trackingResults"
+    type="uri"
+    description="URL to the tracking results repository."
+    example="https://github.com/OpenTermsArchive/demo-tracking-results"
+    required=false
+/>}}
+
+<!-- GENERATED DOCUMENTATION DO NOT EDIT THIS MANUALLY -->
+{{< refItem
     name="donations"
     type="uri"
     description="URL to the donations page."
