@@ -104,7 +104,7 @@ To try the configuration on [demo.data.gouv.fr](https://demo.data.gouv.fr/) firs
 
 ## Publish datasets
 
-To check the configuration, publish the latest dataset once with `npm run dataset-publisher`. Once deployed, `npm run dataset-publisher:schedule` publishes it right away, then checks for a new one every hour by default. The module refuses to start if its configuration is incomplete or if the Collection API cannot be reached, so that a misconfiguration is noticed on deployment. See the [command line interface reference]({{< relref "api/cli#publishing-datasets-to-platforms" >}}).
+To check the configuration, publish the latest dataset once with `npm run dataset-publisher`. Once deployed, `npm run dataset-publisher:schedule` publishes it right away, then checks for a new one every hour by default. The module refuses to start if its configuration is incomplete or if the Collection API cannot be reached, so that a misconfiguration is noticed on deployment; with `logger.sendMailOnError`, the reason is sent by email, as the publication errors are. See the [command line interface reference]({{< relref "api/cli#publishing-datasets-to-platforms" >}}).
 
 ## Migrate from the engine publishing
 

@@ -536,7 +536,7 @@ The following options configure the [dataset publisher]({{< relref "collections/
     anchorPrefix="dataset-publisher"
     name="logger.sendMailOnError"
     type="object"
-    description="Set to `{ \"to\": \"<recipient>\", \"from\": \"<sender>\" }` to send errors by email, which requires the `logger.smtp` entries and the `OTA_DATASET_PUBLISHER_SMTP_PASSWORD` environment variable."
+    description="Set to `{ \"to\": \"<recipient>\", \"from\": \"<sender>\" }` to send errors by email, including a refusal to start, which requires the `logger.smtp` entries and the `OTA_DATASET_PUBLISHER_SMTP_PASSWORD` environment variable."
     default="false"
 />}}
 
