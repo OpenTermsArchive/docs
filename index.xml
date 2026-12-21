@@ -954,6 +954,45 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
 
 
 
+&lt;div class="refItem" id="ref-trackingresults">
+ &lt;div class="refItem-name">
+ &lt;code>trackingResults&lt;/code>
+ &lt;span class="refItem-type">uri&lt;/span>
+ 
+ &lt;a class="refItem-anchor" href="#ref-trackingresults">
+ &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ &lt;/div>
+ &lt;div class="refItem-description">URL to the tracking results repository.&lt;/div>
+ &lt;div class="refItem-details refItem-details__">
+ 
+ 
+ 
+ &lt;div class="refItem-example">&lt;span class="refItem-label">Example&lt;/span>
+ 
+ &lt;code>https://github.com/OpenTermsArchive/demo-tracking-results&lt;/code>
+ 
+ &lt;/div>
+ 
+ 
+ &lt;/div>
+&lt;/div>
+
+
+&lt;!-- GENERATED DOCUMENTATION DO NOT EDIT THIS MANUALLY -->
+
+
+
+
+
+
+
+
+
+
+
+
+
 &lt;div class="refItem" id="ref-donations">
  &lt;div class="refItem-name">
  &lt;code>donations&lt;/code>
