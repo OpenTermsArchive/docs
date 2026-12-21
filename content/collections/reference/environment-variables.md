@@ -39,6 +39,22 @@ This reference documentation details the environment variables used to configure
 
 ---
 
+### Dataset publisher
+
+{{< refItem name="OTA_DATASET_PUBLISHER_GITHUB_TOKEN" type="string" description="GitHub token for dataset publishing. If both GitHub and GitLab tokens are provided, GitHub takes precedence." />}}
+
+{{< refItem name="OTA_DATASET_PUBLISHER_GITLAB_TOKEN" type="string" description="GitLab token for dataset publishing. Used only if the GitHub token is not provided." />}}
+
+{{< refItem name="OTA_DATASET_PUBLISHER_DATAGOUV_API_KEY" type="string" description="API key for data.gouv.fr dataset publishing." />}}
+
+{{< refItem name="HTTPS_PROXY" anchorPrefix="dataset-publisher" type="string" description="Proxy URL for the dataset publisher's requests to GitLab. Not used with GitHub and data.gouv.fr. The lowercase `https_proxy` variable is also supported and takes precedence." />}}
+
+{{< refItem name="HTTP_PROXY" anchorPrefix="dataset-publisher" type="string" description="Fallback for `HTTPS_PROXY`. The lowercase `http_proxy` variable is also supported and takes precedence." />}}
+
+{{< refItem name="OTA_DATASET_PUBLISHER_SMTP_PASSWORD" type="string" description="SMTP password for email error notifications of the dataset publisher." />}}
+
+---
+
 ### Federation API
 
 {{< refItem name="OTA_FEDERATION_API_SMTP_PASSWORD" type="string" description="SMTP password for email error notifications." />}}
