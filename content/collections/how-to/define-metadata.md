@@ -35,6 +35,7 @@ This guide will help you define the metadata for your Open Terms Archive collect
     declarations: "https://github.com/YourOrg/your-collection-declarations"
     versions: "https://github.com/YourOrg/your-collection-versions"
     snapshots: "https://github.com/YourOrg/your-collection-snapshots"
+    trackingResults: "https://github.com/YourOrg/your-collection-tracking-results"
     ```
 
 4. Define tracking periods:
