@@ -53,6 +53,8 @@ This reference documentation details the environment variables used to configure
 
 {{< refItem name="OTA_DATASET_PUBLISHER_SMTP_PASSWORD" type="string" description="SMTP password for email error notifications of the dataset publisher." />}}
 
+{{< refItem name="TMPDIR" anchorPrefix="dataset-publisher" type="string" description="Directory in which the dataset publisher downloads the archive before sending it, which needs room for the whole archive. Defaults to the temporary directory of the system, such as `/tmp`, which Debian 13 and later hold in memory and limit to half of the RAM: set it to a directory on disk, such as `/var/tmp`." />}}
+
 ---
 
 ### Federation API
