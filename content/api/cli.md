@@ -93,3 +93,11 @@ Once the [issue reporter]({{< relref "collections/how-to/report-tracking-failure
 {{< refItem name="ota-issue-reporter sync" description="Synchronize the issues of the declarations repository with the tracking results of the latest completed tracking run served by the Collection API, then exit. The forge, the repositories and the Collection API are defined in the configuration." example="npx ota-issue-reporter sync" />}}
 
 {{< refItem name="ota-issue-reporter sync --schedule" description="Keep running and synchronize the issues at every new completed tracking run, checking for one on the schedule defined in the configuration." example="npx ota-issue-reporter sync --schedule" />}}
+
+## Publishing datasets to platforms
+
+Once the [dataset publisher]({{< relref "collections/how-to/publish-datasets" >}}) module is installed as a dependency within a collection, the `ota-dataset-publisher` command is available.
+
+{{< refItem name="ota-dataset-publisher publish" description="Publish the latest dataset served by the Collection API to the configured platforms that do not hold it yet, then exit, with an error status if a platform failed." example="npx ota-dataset-publisher publish" />}}
+
+{{< refItem name="ota-dataset-publisher publish --schedule" description="Keep running: publish the latest dataset right away, then check for a new one on the schedule defined in the configuration, retrying the platforms that failed." example="npx ota-dataset-publisher publish --schedule" />}}
