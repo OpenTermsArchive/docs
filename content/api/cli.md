@@ -62,7 +62,7 @@ In these commands:
 
 The latest dataset is exposed by the [Collection API]({{< relref "api/collection" >}}).
 
-To also publish the dataset to configured platforms (GitHub releases, GitLab releases, and/or data.gouv.fr):
+The [dataset publisher](#publishing-datasets-to-platforms) module publishes it to GitHub or GitLab releases and to data.gouv.fr. The engine can also publish it itself, which the dataset publisher replaces:
 
 {{< refItem name="ota dataset --publish [--file <filename>]" description="Export and publish dataset to all configured platforms" example="npx ota dataset --publish" />}}
 
@@ -70,7 +70,7 @@ The dataset can be published to multiple platforms simultaneously:
 
 - **GitHub releases**: Requires `OTA_ENGINE_GITHUB_TOKEN` environment variable
 - **GitLab releases**: Requires `OTA_ENGINE_GITLAB_RELEASES_TOKEN` environment variable (used only if GitHub token is not configured)
-- **data.gouv.fr**: Requires `OTA_ENGINE_DATAGOUV_API_KEY` environment variable. To set up data.gouv.fr publishing, see the [guide to publish datasets to data.gouv.fr]({{< relref "collections/how-to/publish-to-datagouv" >}}).
+- **data.gouv.fr**: Requires `OTA_ENGINE_DATAGOUV_API_KEY` environment variable. To set up data.gouv.fr publishing, see the options of the [`dataset.datagouv`]({{< relref "collections/reference/configuration#datagouvfr-publishing" >}}) configuration entry.
 
 These environment variables can be defined in a [`.env` file]({{< relref "collections/reference/environment-variables" >}}).
 
@@ -93,3 +93,11 @@ Once the [issue reporter]({{< relref "collections/how-to/report-tracking-failure
 {{< refItem name="ota-issue-reporter sync" description="Synchronize the issues of the declarations repository with the tracking results of the latest completed tracking run served by the Collection API, then exit. The forge, the repositories and the Collection API are defined in the configuration." example="npx ota-issue-reporter sync" />}}
 
 {{< refItem name="ota-issue-reporter sync --schedule" description="Keep running and synchronize the issues at every new completed tracking run, checking for one on the schedule defined in the configuration." example="npx ota-issue-reporter sync --schedule" />}}
+
+## Publishing datasets to platforms
+
+Once the [dataset publisher]({{< relref "collections/how-to/publish-datasets" >}}) module is installed as a dependency within a collection, the `ota-dataset-publisher` command is available.
+
+{{< refItem name="ota-dataset-publisher publish" description="Publish the latest dataset served by the Collection API to the configured platforms that do not hold it yet, then exit, with an error status if a platform failed." example="npx ota-dataset-publisher publish" />}}
+
+{{< refItem name="ota-dataset-publisher publish --schedule" description="Keep running: publish the latest dataset right away, then check for a new one on the schedule defined in the configuration, retrying the platforms that failed." example="npx ota-dataset-publisher publish --schedule" />}}

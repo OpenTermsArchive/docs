@@ -5,7 +5,7 @@ weight: 3
 
 # Configuration options
 
-This reference documentation details all available configuration options that can be specified in a collection's configuration file to configure the Open Terms Archive engine, under the `@opentermsarchive/engine` key, and the [issue reporter]({{< relref "collections/how-to/report-tracking-failures" >}}), under the `@opentermsarchive/issue-reporter` key.
+This reference documentation details all available configuration options that can be specified in a collection's configuration file to configure the Open Terms Archive engine, under the `@opentermsarchive/engine` key, the [issue reporter]({{< relref "collections/how-to/report-tracking-failures" >}}), under the `@opentermsarchive/issue-reporter` key, and the [dataset publisher]({{< relref "collections/how-to/publish-datasets" >}}), under the `@opentermsarchive/dataset-publisher` key.
 
 As an example, see the [production configuration file](https://github.com/OpenTermsArchive/demo-declarations/blob/main/config/production.json) of the [Demo collection](https://github.com/OpenTermsArchive/demo-declarations).
 
@@ -159,7 +159,7 @@ The logger section configures logging and error notification settings.
 
 ### Dataset
 
-The dataset section configures how datasets are generated, stored and published. The latest generated dataset is stored locally and exposed through the [Collection API]({{< relref "api/collection" >}}). It can also be published to GitHub releases, GitLab releases, and/or data.gouv.fr. If both GitHub and GitLab tokens are configured, GitHub takes precedence.
+The dataset section configures how datasets are generated, stored and published. The latest generated dataset is stored locally and exposed through the [Collection API]({{< relref "api/collection" >}}), from which the [dataset publisher]({{< relref "collections/how-to/publish-datasets" >}}) publishes it. The engine can also publish it itself to GitHub releases, GitLab releases, and/or data.gouv.fr with the `--publish` option of `ota dataset`, which the dataset publisher replaces. If both GitHub and GitLab tokens are configured, GitHub takes precedence.
 
 {{< refItem
     name="dataset.title"
@@ -172,7 +172,7 @@ The dataset section configures how datasets are generated, stored and published.
 {{< refItem
     name="dataset.versionsRepositoryURL"
     type="string"
-    description="Repository URL for dataset releases. Also used to generate the dataset README."
+    description="URL of the versions repository, linked from the README of the dataset, and in which the releases are created when the engine publishes the dataset with `--publish`."
     example="https://github.com/OpenTermsArchive/contrib-versions"
     required=true
 />}}
@@ -180,7 +180,7 @@ The dataset section configures how datasets are generated, stored and published.
 {{< refItem
     name="dataset.publishingSchedule"
     type="string"
-    description="Cron expression for dataset publishing. By default, it runs every Monday at 8:30 AM. If publishing to data.gouv.fr, remember to update `dataset.datagouv.frequency` to match the actual publishing frequency."
+    description="Cron expression for dataset generation, and publishing when run with `--publish`. By default, it runs every Monday at 8:30 AM. If publishing to data.gouv.fr, remember to update the `datagouv.frequency` entry to match the actual generation frequency."
     default="30 8 * * MON"
 />}}
 
@@ -193,7 +193,7 @@ The dataset section configures how datasets are generated, stored and published.
 
 #### data.gouv.fr publishing
 
-The data.gouv.fr section configures publishing to the French government's open data platform. Either `datasetId` or `organizationIdOrSlug` must be configured.
+The data.gouv.fr section configures publishing to the French government's open data platform when the engine publishes the dataset with `--publish`. Either `datasetId` or `organizationIdOrSlug` must be configured.
 
 {{< refItem
     name="dataset.datagouv.datasetId"
@@ -444,6 +444,120 @@ The following options configure the [issue reporter]({{< relref "collections/how
 
 {{< refItem
     anchorPrefix="issue-reporter"
+    name="logger.smtp.username"
+    type="string"
+    description="Username on the SMTP server."
+    example="admin@opentermsarchive.org"
+/>}}
+
+## Dataset publisher
+
+The following options configure the [dataset publisher]({{< relref "collections/how-to/publish-datasets" >}}), under the `@opentermsarchive/dataset-publisher` key of the configuration file.
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="collectionApi.url"
+    type="string"
+    description="URL of the Collection API of the collection, including its base path and version."
+    example="http://127.0.0.1:3000/collection-api/v1"
+    required=true
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="versionsRepositoryURL"
+    type="string"
+    description="URL of the versions repository, in which the GitHub or GitLab releases are created, and to which the release notes and the data.gouv.fr description link."
+    example="https://github.com/OpenTermsArchive/demo-versions"
+    required=true
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="gitlab.apiBaseURL"
+    type="string"
+    description="Base URL of the API of the GitLab instance hosting the versions repository."
+    example="https://gitlab.com/api/v4"
+    required="for GitLab"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="datagouv.organizationIdOrSlug"
+    type="string"
+    description="ID or slug of the organization on data.gouv.fr, in which the dataset is created if it does not exist. The dataset is looked up by the `dataset.title` of the engine configuration. Either this or `datagouv.datasetId` is required."
+    example="open-terms-archive"
+    required="for data.gouv.fr"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="datagouv.datasetId"
+    type="string"
+    description="ID of an existing dataset on data.gouv.fr. Either this or `datagouv.organizationIdOrSlug` is required."
+    example="6914a64b17a0a91bb0a61222"
+    required="for data.gouv.fr"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="datagouv.frequency"
+    type="string"
+    description="Update frequency of the dataset on data.gouv.fr, matching the `dataset.publishingSchedule` of the engine. See the [data.gouv.fr API](https://www.data.gouv.fr/api/1/datasets/frequencies/) for all allowed values."
+    example="weekly"
+    required="for data.gouv.fr"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="datagouv.useDemo"
+    type="boolean"
+    description="Set to `true` to use the demo.data.gouv.fr environment for testing."
+    default="false"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="schedule"
+    type="string"
+    description="Cron expression of the checks for a new dataset to publish, when run with `--schedule`."
+    default="0 * * * *"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="logger.timestampPrefix"
+    type="boolean"
+    description="Prefix log lines with a timestamp."
+    default="true"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="logger.sendMailOnError"
+    type="object"
+    description="Set to `{ \"to\": \"<recipient>\", \"from\": \"<sender>\" }` to send errors by email, including a refusal to start, which requires the `logger.smtp` entries and the `OTA_DATASET_PUBLISHER_SMTP_PASSWORD` environment variable."
+    default="false"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="logger.smtp.host"
+    type="string"
+    description="SMTP server sending the error emails."
+    example="smtp-relay.brevo.com"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="logger.smtp.port"
+    type="number"
+    description="Port of the SMTP server."
+    example="587"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
     name="logger.smtp.username"
     type="string"
     description="Username on the SMTP server."

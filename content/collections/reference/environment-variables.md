@@ -11,11 +11,11 @@ This reference documentation details the environment variables used to configure
 
 {{< refItem name="OTA_ENGINE_SMTP_PASSWORD" type="string" description="SMTP password for email error notifications." />}}
 
-{{< refItem name="OTA_ENGINE_GITHUB_TOKEN" type="string" description="GitHub token for dataset publishing. If both GitHub and GitLab tokens are configured, GitHub takes precedence." />}}
+{{< refItem name="OTA_ENGINE_GITHUB_TOKEN" type="string" description="GitHub token for dataset publishing with `ota dataset --publish`. If both GitHub and GitLab tokens are configured, GitHub takes precedence. Renamed `OTA_DATASET_PUBLISHER_GITHUB_TOKEN` in the dataset publisher." />}}
 
-{{< refItem name="OTA_ENGINE_GITLAB_RELEASES_TOKEN" type="string" description="GitLab token for dataset publishing. Used only if GitHub token is not configured." />}}
+{{< refItem name="OTA_ENGINE_GITLAB_RELEASES_TOKEN" type="string" description="GitLab token for dataset publishing with `ota dataset --publish`. Used only if GitHub token is not configured. Renamed `OTA_DATASET_PUBLISHER_GITLAB_TOKEN` in the dataset publisher." />}}
 
-{{< refItem name="OTA_ENGINE_DATAGOUV_API_KEY" type="string" description="API key for data.gouv.fr dataset publishing." />}}
+{{< refItem name="OTA_ENGINE_DATAGOUV_API_KEY" type="string" description="API key for data.gouv.fr dataset publishing with `ota dataset --publish`. Renamed `OTA_DATASET_PUBLISHER_DATAGOUV_API_KEY` in the dataset publisher." />}}
 
 {{< refItem name="OTA_ENGINE_FETCHER_NO_SANDBOX" type="string" description="Set to any value to launch the headless browser without its sandbox, for containerised environments such as Docker where the sandbox cannot run." />}}
 
@@ -36,6 +36,24 @@ This reference documentation details the environment variables used to configure
 {{< refItem name="HTTPS_PROXY" anchorPrefix="issue-reporter" type="string" description="Proxy URL for the issue reporter's requests to GitLab. Not used with GitHub." />}}
 
 {{< refItem name="OTA_ISSUE_REPORTER_SMTP_PASSWORD" type="string" description="SMTP password for email error notifications of the reporter." />}}
+
+---
+
+### Dataset publisher
+
+{{< refItem name="OTA_DATASET_PUBLISHER_GITHUB_TOKEN" type="string" description="GitHub token for dataset publishing. If both GitHub and GitLab tokens are provided, GitHub takes precedence." />}}
+
+{{< refItem name="OTA_DATASET_PUBLISHER_GITLAB_TOKEN" type="string" description="GitLab token for dataset publishing. Used only if the GitHub token is not provided." />}}
+
+{{< refItem name="OTA_DATASET_PUBLISHER_DATAGOUV_API_KEY" type="string" description="API key for data.gouv.fr dataset publishing." />}}
+
+{{< refItem name="HTTPS_PROXY" anchorPrefix="dataset-publisher" type="string" description="Proxy URL for the dataset publisher's requests to GitLab. Not used with GitHub and data.gouv.fr. The lowercase `https_proxy` variable is also supported and takes precedence." />}}
+
+{{< refItem name="HTTP_PROXY" anchorPrefix="dataset-publisher" type="string" description="Fallback for `HTTPS_PROXY`. The lowercase `http_proxy` variable is also supported and takes precedence." />}}
+
+{{< refItem name="OTA_DATASET_PUBLISHER_SMTP_PASSWORD" type="string" description="SMTP password for email error notifications of the dataset publisher." />}}
+
+{{< refItem name="TMPDIR" anchorPrefix="dataset-publisher" type="string" description="Directory in which the dataset publisher downloads the archive before sending it, which needs room for the whole archive. Defaults to the temporary directory of the system, such as `/tmp`, which Debian 13 and later hold in memory and limit to half of the RAM: set it to a directory on disk, such as `/var/tmp`." />}}
 
 ---
 
