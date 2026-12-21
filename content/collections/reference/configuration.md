@@ -180,7 +180,7 @@ The dataset section configures how datasets are generated, stored and published.
 {{< refItem
     name="dataset.publishingSchedule"
     type="string"
-    description="Cron expression for dataset publishing. By default, it runs every Monday at 8:30 AM. If publishing to data.gouv.fr, remember to update `dataset.datagouv.frequency` to match the actual publishing frequency."
+    description="Cron expression for dataset generation, and publishing when run with `--publish`. By default, it runs every Monday at 8:30 AM. If publishing to data.gouv.fr, remember to update the `datagouv.frequency` entry to match the actual generation frequency."
     default="30 8 * * MON"
 />}}
 
