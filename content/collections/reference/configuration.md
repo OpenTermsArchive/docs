@@ -5,7 +5,7 @@ weight: 3
 
 # Configuration options
 
-This reference documentation details all available configuration options that can be specified in a collection's configuration file to configure the Open Terms Archive engine, under the `@opentermsarchive/engine` key, and the [issue reporter]({{< relref "collections/how-to/report-tracking-failures" >}}), under the `@opentermsarchive/issue-reporter` key.
+This reference documentation details all available configuration options that can be specified in a collection's configuration file to configure the Open Terms Archive engine, under the `@opentermsarchive/engine` key, the [issue reporter]({{< relref "collections/how-to/report-tracking-failures" >}}), under the `@opentermsarchive/issue-reporter` key, and the [dataset publisher]({{< relref "collections/how-to/publish-datasets" >}}), under the `@opentermsarchive/dataset-publisher` key.
 
 As an example, see the [production configuration file](https://github.com/OpenTermsArchive/demo-declarations/blob/main/config/production.json) of the [Demo collection](https://github.com/OpenTermsArchive/demo-declarations).
 
@@ -444,6 +444,120 @@ The following options configure the [issue reporter]({{< relref "collections/how
 
 {{< refItem
     anchorPrefix="issue-reporter"
+    name="logger.smtp.username"
+    type="string"
+    description="Username on the SMTP server."
+    example="admin@opentermsarchive.org"
+/>}}
+
+## Dataset publisher
+
+The following options configure the [dataset publisher]({{< relref "collections/how-to/publish-datasets" >}}), under the `@opentermsarchive/dataset-publisher` key of the configuration file.
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="collectionApi.url"
+    type="string"
+    description="URL of the Collection API of the collection, including its base path and version."
+    example="http://127.0.0.1:3000/collection-api/v1"
+    required=true
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="versionsRepositoryURL"
+    type="string"
+    description="URL of the versions repository, in which the releases are created."
+    example="https://github.com/OpenTermsArchive/demo-versions"
+    required="for GitHub and GitLab"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="gitlab.apiBaseURL"
+    type="string"
+    description="Base URL of the API of the GitLab instance hosting the versions repository."
+    example="https://gitlab.com/api/v4"
+    required="for GitLab"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="datagouv.organizationIdOrSlug"
+    type="string"
+    description="ID or slug of the organization on data.gouv.fr, in which the dataset is created if it does not exist. The dataset is looked up by the `dataset.title` of the engine configuration. Either this or `datagouv.datasetId` is required."
+    example="open-terms-archive"
+    required="for data.gouv.fr"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="datagouv.datasetId"
+    type="string"
+    description="ID of an existing dataset on data.gouv.fr. Either this or `datagouv.organizationIdOrSlug` is required."
+    example="6914a64b17a0a91bb0a61222"
+    required="for data.gouv.fr"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="datagouv.frequency"
+    type="string"
+    description="Update frequency of the dataset on data.gouv.fr, matching the `dataset.publishingSchedule` of the engine. See the [data.gouv.fr API](https://www.data.gouv.fr/api/1/datasets/frequencies/) for all allowed values."
+    example="weekly"
+    required="for data.gouv.fr"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="datagouv.useDemo"
+    type="boolean"
+    description="Set to `true` to use the demo.data.gouv.fr environment for testing."
+    default="false"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="schedule"
+    type="string"
+    description="Cron expression of the checks for a new dataset to publish, when run with `--schedule`."
+    default="0 * * * *"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="logger.timestampPrefix"
+    type="boolean"
+    description="Prefix log lines with a timestamp."
+    default="true"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="logger.sendMailOnError"
+    type="object"
+    description="Set to `{ \"to\": \"<recipient>\", \"from\": \"<sender>\" }` to send errors by email, which requires the `logger.smtp` entries and the `OTA_DATASET_PUBLISHER_SMTP_PASSWORD` environment variable."
+    default="false"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="logger.smtp.host"
+    type="string"
+    description="SMTP server sending the error emails."
+    example="smtp-relay.brevo.com"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
+    name="logger.smtp.port"
+    type="number"
+    description="Port of the SMTP server."
+    example="587"
+/>}}
+
+{{< refItem
+    anchorPrefix="dataset-publisher"
     name="logger.smtp.username"
     type="string"
     description="Username on the SMTP server."
