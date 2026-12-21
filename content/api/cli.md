@@ -62,7 +62,7 @@ In these commands:
 
 The latest dataset is exposed by the [Collection API]({{< relref "api/collection" >}}).
 
-To also publish the dataset to configured platforms (GitHub releases, GitLab releases, and/or data.gouv.fr):
+The [dataset publisher](#publishing-datasets-to-platforms) module publishes it to GitHub or GitLab releases and to data.gouv.fr. The engine can also publish it itself, which the dataset publisher replaces:
 
 {{< refItem name="ota dataset --publish [--file <filename>]" description="Export and publish dataset to all configured platforms" example="npx ota dataset --publish" />}}
 

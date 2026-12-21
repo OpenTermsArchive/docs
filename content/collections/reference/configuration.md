@@ -159,7 +159,7 @@ The logger section configures logging and error notification settings.
 
 ### Dataset
 
-The dataset section configures how datasets are generated, stored and published. The latest generated dataset is stored locally and exposed through the [Collection API]({{< relref "api/collection" >}}). It can also be published to GitHub releases, GitLab releases, and/or data.gouv.fr. If both GitHub and GitLab tokens are configured, GitHub takes precedence.
+The dataset section configures how datasets are generated, stored and published. The latest generated dataset is stored locally and exposed through the [Collection API]({{< relref "api/collection" >}}), from which the [dataset publisher]({{< relref "collections/how-to/publish-datasets" >}}) publishes it. The engine can also publish it itself to GitHub releases, GitLab releases, and/or data.gouv.fr with the `--publish` option of `ota dataset`, which the dataset publisher replaces. If both GitHub and GitLab tokens are configured, GitHub takes precedence.
 
 {{< refItem
     name="dataset.title"
@@ -172,7 +172,7 @@ The dataset section configures how datasets are generated, stored and published.
 {{< refItem
     name="dataset.versionsRepositoryURL"
     type="string"
-    description="Repository URL for dataset releases. Also used to generate the dataset README."
+    description="URL of the versions repository, linked from the README of the dataset, and in which the releases are created when the engine publishes the dataset with `--publish`."
     example="https://github.com/OpenTermsArchive/contrib-versions"
     required=true
 />}}
@@ -193,7 +193,7 @@ The dataset section configures how datasets are generated, stored and published.
 
 #### data.gouv.fr publishing
 
-The data.gouv.fr section configures publishing to the French government's open data platform. Either `datasetId` or `organizationIdOrSlug` must be configured.
+The data.gouv.fr section configures publishing to the French government's open data platform when the engine publishes the dataset with `--publish`. Either `datasetId` or `organizationIdOrSlug` must be configured.
 
 {{< refItem
     name="dataset.datagouv.datasetId"
