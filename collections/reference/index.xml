@@ -1018,7 +1018,7 @@
 
  
 &lt;/h1>
-&lt;p>This reference documentation details all available configuration options that can be specified in a collection&amp;rsquo;s configuration file to configure the Open Terms Archive engine, under the &lt;code>@opentermsarchive/engine&lt;/code> key, and the &lt;a href="https://docs.opentermsarchive.org/collections/how-to/report-tracking-failures/">issue reporter&lt;/a>, under the &lt;code>@opentermsarchive/issue-reporter&lt;/code> key.&lt;/p>
+&lt;p>This reference documentation details all available configuration options that can be specified in a collection&amp;rsquo;s configuration file to configure the Open Terms Archive engine, under the &lt;code>@opentermsarchive/engine&lt;/code> key, the &lt;a href="https://docs.opentermsarchive.org/collections/how-to/report-tracking-failures/">issue reporter&lt;/a>, under the &lt;code>@opentermsarchive/issue-reporter&lt;/code> key, and the &lt;a href="https://docs.opentermsarchive.org/collections/how-to/publish-datasets/">dataset publisher&lt;/a>, under the &lt;code>@opentermsarchive/dataset-publisher&lt;/code> key.&lt;/p>
 &lt;p>As an example, see the &lt;a href="https://github.com/OpenTermsArchive/demo-declarations/blob/main/config/production.json">production configuration file&lt;/a> of the &lt;a href="https://github.com/OpenTermsArchive/demo-declarations">Demo collection&lt;/a>.&lt;/p>
 &lt;h2 id="options">
  
@@ -1203,7 +1203,7 @@
  &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
  &lt;/a>
  &lt;/div>
- &lt;div class="refItem-description">GitHub token for dataset publishing. If both GitHub and GitLab tokens are configured, GitHub takes precedence.&lt;/div>
+ &lt;div class="refItem-description">GitHub token for dataset publishing with &lt;code>ota dataset --publish&lt;/code>. If both GitHub and GitLab tokens are configured, GitHub takes precedence. Renamed &lt;code>OTA_DATASET_PUBLISHER_GITHUB_TOKEN&lt;/code> in the dataset publisher.&lt;/div>
  &lt;div class="refItem-details refItem-details__">
  
  
@@ -1235,7 +1235,7 @@
  &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
  &lt;/a>
  &lt;/div>
- &lt;div class="refItem-description">GitLab token for dataset publishing. Used only if GitHub token is not configured.&lt;/div>
+ &lt;div class="refItem-description">GitLab token for dataset publishing with &lt;code>ota dataset --publish&lt;/code>. Used only if GitHub token is not configured. Renamed &lt;code>OTA_DATASET_PUBLISHER_GITLAB_TOKEN&lt;/code> in the dataset publisher.&lt;/div>
  &lt;div class="refItem-details refItem-details__">
  
  
@@ -1267,7 +1267,7 @@
  &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
  &lt;/a>
  &lt;/div>
- &lt;div class="refItem-description">API key for data.gouv.fr dataset publishing.&lt;/div>
+ &lt;div class="refItem-description">API key for data.gouv.fr dataset publishing with &lt;code>ota dataset --publish&lt;/code>. Renamed &lt;code>OTA_DATASET_PUBLISHER_DATAGOUV_API_KEY&lt;/code> in the dataset publisher.&lt;/div>
  &lt;div class="refItem-details refItem-details__">
  
  
@@ -1537,6 +1537,243 @@
  &lt;/a>
  &lt;/div>
  &lt;div class="refItem-description">SMTP password for email error notifications of the reporter.&lt;/div>
+ &lt;div class="refItem-details refItem-details__">
+ 
+ 
+ 
+ 
+ &lt;/div>
+&lt;/div>
+
+
+&lt;hr>
+&lt;h3 id="dataset-publisher">
+ 
+ &lt;a class="title-link" href="#dataset-publisher">
+ 
+ Dataset publisher
+ 
+ &lt;i class="title-anchor icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ 
+
+ 
+&lt;/h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;div class="refItem" id="ref-ota-dataset-publisher-github-token">
+ &lt;div class="refItem-name">
+ &lt;code>OTA_DATASET_PUBLISHER_GITHUB_TOKEN&lt;/code>
+ &lt;span class="refItem-type">string&lt;/span>
+ 
+ &lt;a class="refItem-anchor" href="#ref-ota-dataset-publisher-github-token">
+ &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ &lt;/div>
+ &lt;div class="refItem-description">GitHub token for dataset publishing. If both GitHub and GitLab tokens are provided, GitHub takes precedence.&lt;/div>
+ &lt;div class="refItem-details refItem-details__">
+ 
+ 
+ 
+ 
+ &lt;/div>
+&lt;/div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;div class="refItem" id="ref-ota-dataset-publisher-gitlab-token">
+ &lt;div class="refItem-name">
+ &lt;code>OTA_DATASET_PUBLISHER_GITLAB_TOKEN&lt;/code>
+ &lt;span class="refItem-type">string&lt;/span>
+ 
+ &lt;a class="refItem-anchor" href="#ref-ota-dataset-publisher-gitlab-token">
+ &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ &lt;/div>
+ &lt;div class="refItem-description">GitLab token for dataset publishing. Used only if the GitHub token is not provided.&lt;/div>
+ &lt;div class="refItem-details refItem-details__">
+ 
+ 
+ 
+ 
+ &lt;/div>
+&lt;/div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;div class="refItem" id="ref-ota-dataset-publisher-datagouv-api-key">
+ &lt;div class="refItem-name">
+ &lt;code>OTA_DATASET_PUBLISHER_DATAGOUV_API_KEY&lt;/code>
+ &lt;span class="refItem-type">string&lt;/span>
+ 
+ &lt;a class="refItem-anchor" href="#ref-ota-dataset-publisher-datagouv-api-key">
+ &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ &lt;/div>
+ &lt;div class="refItem-description">API key for data.gouv.fr dataset publishing.&lt;/div>
+ &lt;div class="refItem-details refItem-details__">
+ 
+ 
+ 
+ 
+ &lt;/div>
+&lt;/div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;div class="refItem" id="ref-dataset-publisher-https-proxy">
+ &lt;div class="refItem-name">
+ &lt;code>HTTPS_PROXY&lt;/code>
+ &lt;span class="refItem-type">string&lt;/span>
+ 
+ &lt;a class="refItem-anchor" href="#ref-dataset-publisher-https-proxy">
+ &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ &lt;/div>
+ &lt;div class="refItem-description">Proxy URL for the dataset publisher&amp;rsquo;s requests to GitLab. Not used with GitHub and data.gouv.fr. The lowercase &lt;code>https_proxy&lt;/code> variable is also supported and takes precedence.&lt;/div>
+ &lt;div class="refItem-details refItem-details__">
+ 
+ 
+ 
+ 
+ &lt;/div>
+&lt;/div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;div class="refItem" id="ref-dataset-publisher-http-proxy">
+ &lt;div class="refItem-name">
+ &lt;code>HTTP_PROXY&lt;/code>
+ &lt;span class="refItem-type">string&lt;/span>
+ 
+ &lt;a class="refItem-anchor" href="#ref-dataset-publisher-http-proxy">
+ &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ &lt;/div>
+ &lt;div class="refItem-description">Fallback for &lt;code>HTTPS_PROXY&lt;/code>. The lowercase &lt;code>http_proxy&lt;/code> variable is also supported and takes precedence.&lt;/div>
+ &lt;div class="refItem-details refItem-details__">
+ 
+ 
+ 
+ 
+ &lt;/div>
+&lt;/div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;div class="refItem" id="ref-ota-dataset-publisher-smtp-password">
+ &lt;div class="refItem-name">
+ &lt;code>OTA_DATASET_PUBLISHER_SMTP_PASSWORD&lt;/code>
+ &lt;span class="refItem-type">string&lt;/span>
+ 
+ &lt;a class="refItem-anchor" href="#ref-ota-dataset-publisher-smtp-password">
+ &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ &lt;/div>
+ &lt;div class="refItem-description">SMTP password for email error notifications of the dataset publisher.&lt;/div>
+ &lt;div class="refItem-details refItem-details__">
+ 
+ 
+ 
+ 
+ &lt;/div>
+&lt;/div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;div class="refItem" id="ref-dataset-publisher-tmpdir">
+ &lt;div class="refItem-name">
+ &lt;code>TMPDIR&lt;/code>
+ &lt;span class="refItem-type">string&lt;/span>
+ 
+ &lt;a class="refItem-anchor" href="#ref-dataset-publisher-tmpdir">
+ &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ &lt;/div>
+ &lt;div class="refItem-description">Directory in which the dataset publisher downloads the archive before sending it, which needs room for the whole archive. Defaults to the temporary directory of the system, such as &lt;code>/tmp&lt;/code>, which Debian 13 and later hold in memory and limit to half of the RAM: set it to a directory on disk, such as &lt;code>/var/tmp&lt;/code>.&lt;/div>
  &lt;div class="refItem-details refItem-details__">
  
  

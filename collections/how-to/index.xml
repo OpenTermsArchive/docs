@@ -143,14 +143,14 @@
 &lt;p>If the approval is not explicitly given in the collection&amp;rsquo;s README, get it by contacting owners via email if publicly available, a GitHub issue on the collection repository, or on the &lt;a href="https://docs.opentermsarchive.org/community/how-to/join/">community chat&lt;/a>.&lt;/p>
 &lt;/li>
 &lt;li>
-&lt;p>Ask the owners to transfer the repositories to your organization.&lt;/p></description></item><item><title>Publish to data.gouv.fr</title><link>https://docs.opentermsarchive.org/collections/how-to/publish-to-datagouv/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.opentermsarchive.org/collections/how-to/publish-to-datagouv/</guid><description>&lt;h1 id="how-to-publish-datasets-to-datagouvfr">
+&lt;p>Ask the owners to transfer the repositories to your organization.&lt;/p></description></item><item><title>Publish datasets</title><link>https://docs.opentermsarchive.org/collections/how-to/publish-datasets/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.opentermsarchive.org/collections/how-to/publish-datasets/</guid><description>&lt;h1 id="how-to-publish-datasets">
  
- How to publish datasets to data.gouv.fr
+ How to publish datasets
  
 
  
 &lt;/h1>
-&lt;p>This guide explains how to configure your collection to automatically publish datasets to &lt;a href="https://www.data.gouv.fr/">data.gouv.fr&lt;/a>, the French government&amp;rsquo;s open data platform.&lt;/p>
+&lt;p>The &lt;a href="https://github.com/OpenTermsArchive/dataset-publisher">dataset publisher&lt;/a> module publishes the datasets of a collection to GitHub or GitLab releases and to &lt;a href="https://www.data.gouv.fr/">data.gouv.fr&lt;/a>. It reads the latest dataset that the engine generates with &lt;a href="https://docs.opentermsarchive.org/api/cli/#publishing-dataset">&lt;code>ota dataset&lt;/code>&lt;/a> and exposes through the &lt;a href="https://docs.opentermsarchive.org/api/collection/">Collection API&lt;/a>, and publishes it to the platforms that do not hold it yet.&lt;/p>
 &lt;h2 id="prerequisites">
  
  &lt;a class="title-link" href="#prerequisites">
@@ -163,16 +163,17 @@
 
  
 &lt;/h2>
+&lt;p>Before starting, ensure you have:&lt;/p>
 &lt;ul>
-&lt;li>A &lt;a href="https://www.data.gouv.fr/">data.gouv.fr&lt;/a> account&lt;/li>
-&lt;li>An API key from your data.gouv.fr account settings&lt;/li>
-&lt;li>Either an existing dataset or an organization where you can create datasets&lt;/li>
+&lt;li>An engine of version 16.0.0 or later, generating datasets with &lt;code>ota dataset --schedule&lt;/code>, and its Collection API running&lt;/li>
+&lt;li>For GitHub or GitLab, a token of an account allowed to create releases in the versions repository&lt;/li>
+&lt;li>For data.gouv.fr, an API key of an account that can create datasets in an organization or update an existing dataset&lt;/li>
 &lt;/ul>
-&lt;h2 id="choose-your-approach">
+&lt;h2 id="install-the-module">
  
- &lt;a class="title-link" href="#choose-your-approach">
+ &lt;a class="title-link" href="#install-the-module">
  
- Choose your approach
+ Install the module
  
  &lt;i class="title-anchor icon" data-lucide="link">&lt;/i>
  &lt;/a>
@@ -180,7 +181,9 @@
 
  
 &lt;/h2>
-&lt;p>There are two ways to publish datasets to data.gouv.fr:&lt;/p></description></item><item><title>Report tracking failures</title><link>https://docs.opentermsarchive.org/collections/how-to/report-tracking-failures/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.opentermsarchive.org/collections/how-to/report-tracking-failures/</guid><description>&lt;h1 id="how-to-report-tracking-failures-as-issues">
+&lt;ol>
+&lt;li>
+&lt;p>Add the module to the dependencies of the collection, at its root, next to the engine:&lt;/p></description></item><item><title>Report tracking failures</title><link>https://docs.opentermsarchive.org/collections/how-to/report-tracking-failures/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.opentermsarchive.org/collections/how-to/report-tracking-failures/</guid><description>&lt;h1 id="how-to-report-tracking-failures-as-issues">
  
  How to report tracking failures as issues
  

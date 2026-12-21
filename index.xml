@@ -1618,7 +1618,7 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
 
  
 &lt;/h1>
-&lt;p>This reference documentation details all available configuration options that can be specified in a collection&amp;rsquo;s configuration file to configure the Open Terms Archive engine, under the &lt;code>@opentermsarchive/engine&lt;/code> key, and the &lt;a href="https://docs.opentermsarchive.org/collections/how-to/report-tracking-failures/">issue reporter&lt;/a>, under the &lt;code>@opentermsarchive/issue-reporter&lt;/code> key.&lt;/p>
+&lt;p>This reference documentation details all available configuration options that can be specified in a collection&amp;rsquo;s configuration file to configure the Open Terms Archive engine, under the &lt;code>@opentermsarchive/engine&lt;/code> key, the &lt;a href="https://docs.opentermsarchive.org/collections/how-to/report-tracking-failures/">issue reporter&lt;/a>, under the &lt;code>@opentermsarchive/issue-reporter&lt;/code> key, and the &lt;a href="https://docs.opentermsarchive.org/collections/how-to/publish-datasets/">dataset publisher&lt;/a>, under the &lt;code>@opentermsarchive/dataset-publisher&lt;/code> key.&lt;/p>
 &lt;p>As an example, see the &lt;a href="https://github.com/OpenTermsArchive/demo-declarations/blob/main/config/production.json">production configuration file&lt;/a> of the &lt;a href="https://github.com/OpenTermsArchive/demo-declarations">Demo collection&lt;/a>.&lt;/p>
 &lt;h2 id="options">
  
@@ -1957,7 +1957,7 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
  &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
  &lt;/a>
  &lt;/div>
- &lt;div class="refItem-description">GitHub token for dataset publishing. If both GitHub and GitLab tokens are configured, GitHub takes precedence.&lt;/div>
+ &lt;div class="refItem-description">GitHub token for dataset publishing with &lt;code>ota dataset --publish&lt;/code>. If both GitHub and GitLab tokens are configured, GitHub takes precedence. Renamed &lt;code>OTA_DATASET_PUBLISHER_GITHUB_TOKEN&lt;/code> in the dataset publisher.&lt;/div>
  &lt;div class="refItem-details refItem-details__">
  
  
@@ -1989,7 +1989,7 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
  &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
  &lt;/a>
  &lt;/div>
- &lt;div class="refItem-description">GitLab token for dataset publishing. Used only if GitHub token is not configured.&lt;/div>
+ &lt;div class="refItem-description">GitLab token for dataset publishing with &lt;code>ota dataset --publish&lt;/code>. Used only if GitHub token is not configured. Renamed &lt;code>OTA_DATASET_PUBLISHER_GITLAB_TOKEN&lt;/code> in the dataset publisher.&lt;/div>
  &lt;div class="refItem-details refItem-details__">
  
  
@@ -2021,7 +2021,7 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
  &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
  &lt;/a>
  &lt;/div>
- &lt;div class="refItem-description">API key for data.gouv.fr dataset publishing.&lt;/div>
+ &lt;div class="refItem-description">API key for data.gouv.fr dataset publishing with &lt;code>ota dataset --publish&lt;/code>. Renamed &lt;code>OTA_DATASET_PUBLISHER_DATAGOUV_API_KEY&lt;/code> in the dataset publisher.&lt;/div>
  &lt;div class="refItem-details refItem-details__">
  
  
@@ -2301,6 +2301,243 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
 
 
 &lt;hr>
+&lt;h3 id="dataset-publisher">
+ 
+ &lt;a class="title-link" href="#dataset-publisher">
+ 
+ Dataset publisher
+ 
+ &lt;i class="title-anchor icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ 
+
+ 
+&lt;/h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;div class="refItem" id="ref-ota-dataset-publisher-github-token">
+ &lt;div class="refItem-name">
+ &lt;code>OTA_DATASET_PUBLISHER_GITHUB_TOKEN&lt;/code>
+ &lt;span class="refItem-type">string&lt;/span>
+ 
+ &lt;a class="refItem-anchor" href="#ref-ota-dataset-publisher-github-token">
+ &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ &lt;/div>
+ &lt;div class="refItem-description">GitHub token for dataset publishing. If both GitHub and GitLab tokens are provided, GitHub takes precedence.&lt;/div>
+ &lt;div class="refItem-details refItem-details__">
+ 
+ 
+ 
+ 
+ &lt;/div>
+&lt;/div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;div class="refItem" id="ref-ota-dataset-publisher-gitlab-token">
+ &lt;div class="refItem-name">
+ &lt;code>OTA_DATASET_PUBLISHER_GITLAB_TOKEN&lt;/code>
+ &lt;span class="refItem-type">string&lt;/span>
+ 
+ &lt;a class="refItem-anchor" href="#ref-ota-dataset-publisher-gitlab-token">
+ &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ &lt;/div>
+ &lt;div class="refItem-description">GitLab token for dataset publishing. Used only if the GitHub token is not provided.&lt;/div>
+ &lt;div class="refItem-details refItem-details__">
+ 
+ 
+ 
+ 
+ &lt;/div>
+&lt;/div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;div class="refItem" id="ref-ota-dataset-publisher-datagouv-api-key">
+ &lt;div class="refItem-name">
+ &lt;code>OTA_DATASET_PUBLISHER_DATAGOUV_API_KEY&lt;/code>
+ &lt;span class="refItem-type">string&lt;/span>
+ 
+ &lt;a class="refItem-anchor" href="#ref-ota-dataset-publisher-datagouv-api-key">
+ &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ &lt;/div>
+ &lt;div class="refItem-description">API key for data.gouv.fr dataset publishing.&lt;/div>
+ &lt;div class="refItem-details refItem-details__">
+ 
+ 
+ 
+ 
+ &lt;/div>
+&lt;/div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;div class="refItem" id="ref-dataset-publisher-https-proxy">
+ &lt;div class="refItem-name">
+ &lt;code>HTTPS_PROXY&lt;/code>
+ &lt;span class="refItem-type">string&lt;/span>
+ 
+ &lt;a class="refItem-anchor" href="#ref-dataset-publisher-https-proxy">
+ &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ &lt;/div>
+ &lt;div class="refItem-description">Proxy URL for the dataset publisher&amp;rsquo;s requests to GitLab. Not used with GitHub and data.gouv.fr. The lowercase &lt;code>https_proxy&lt;/code> variable is also supported and takes precedence.&lt;/div>
+ &lt;div class="refItem-details refItem-details__">
+ 
+ 
+ 
+ 
+ &lt;/div>
+&lt;/div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;div class="refItem" id="ref-dataset-publisher-http-proxy">
+ &lt;div class="refItem-name">
+ &lt;code>HTTP_PROXY&lt;/code>
+ &lt;span class="refItem-type">string&lt;/span>
+ 
+ &lt;a class="refItem-anchor" href="#ref-dataset-publisher-http-proxy">
+ &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ &lt;/div>
+ &lt;div class="refItem-description">Fallback for &lt;code>HTTPS_PROXY&lt;/code>. The lowercase &lt;code>http_proxy&lt;/code> variable is also supported and takes precedence.&lt;/div>
+ &lt;div class="refItem-details refItem-details__">
+ 
+ 
+ 
+ 
+ &lt;/div>
+&lt;/div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;div class="refItem" id="ref-ota-dataset-publisher-smtp-password">
+ &lt;div class="refItem-name">
+ &lt;code>OTA_DATASET_PUBLISHER_SMTP_PASSWORD&lt;/code>
+ &lt;span class="refItem-type">string&lt;/span>
+ 
+ &lt;a class="refItem-anchor" href="#ref-ota-dataset-publisher-smtp-password">
+ &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ &lt;/div>
+ &lt;div class="refItem-description">SMTP password for email error notifications of the dataset publisher.&lt;/div>
+ &lt;div class="refItem-details refItem-details__">
+ 
+ 
+ 
+ 
+ &lt;/div>
+&lt;/div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;div class="refItem" id="ref-dataset-publisher-tmpdir">
+ &lt;div class="refItem-name">
+ &lt;code>TMPDIR&lt;/code>
+ &lt;span class="refItem-type">string&lt;/span>
+ 
+ &lt;a class="refItem-anchor" href="#ref-dataset-publisher-tmpdir">
+ &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
+ &lt;/a>
+ &lt;/div>
+ &lt;div class="refItem-description">Directory in which the dataset publisher downloads the archive before sending it, which needs room for the whole archive. Defaults to the temporary directory of the system, such as &lt;code>/tmp&lt;/code>, which Debian 13 and later hold in memory and limit to half of the RAM: set it to a directory on disk, such as &lt;code>/var/tmp&lt;/code>.&lt;/div>
+ &lt;div class="refItem-details refItem-details__">
+ 
+ 
+ 
+ 
+ &lt;/div>
+&lt;/div>
+
+
+&lt;hr>
 &lt;h3 id="federation-api">
  
  &lt;a class="title-link" href="#federation-api">
@@ -2490,14 +2727,14 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
 &lt;li>&lt;strong>unextractable&lt;/strong>: no &lt;strong>version&lt;/strong> can be &lt;strong>extracted&lt;/strong> from the &lt;strong>snapshot&lt;/strong>, because the selection of content or some &lt;strong>filter&lt;/strong> fails;&lt;/li>
 &lt;li>&lt;strong>noisy&lt;/strong>: both &lt;strong>snapshots&lt;/strong> and &lt;strong>versions&lt;/strong> are &lt;strong>recorded&lt;/strong> but the &lt;strong>changes&lt;/strong> contain &lt;strong>noise&lt;/strong> that should have been &lt;strong>filtered out&lt;/strong>.&lt;/li>
 &lt;/ul>
-&lt;p>Open Terms Archive needs to keep track of this changes in order to regenerate versions history from snapshots history.&lt;/p></description></item><item><title>Publish to data.gouv.fr</title><link>https://docs.opentermsarchive.org/collections/how-to/publish-to-datagouv/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.opentermsarchive.org/collections/how-to/publish-to-datagouv/</guid><description>&lt;h1 id="how-to-publish-datasets-to-datagouvfr">
+&lt;p>Open Terms Archive needs to keep track of this changes in order to regenerate versions history from snapshots history.&lt;/p></description></item><item><title>Publish datasets</title><link>https://docs.opentermsarchive.org/collections/how-to/publish-datasets/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.opentermsarchive.org/collections/how-to/publish-datasets/</guid><description>&lt;h1 id="how-to-publish-datasets">
  
- How to publish datasets to data.gouv.fr
+ How to publish datasets
  
 
  
 &lt;/h1>
-&lt;p>This guide explains how to configure your collection to automatically publish datasets to &lt;a href="https://www.data.gouv.fr/">data.gouv.fr&lt;/a>, the French government&amp;rsquo;s open data platform.&lt;/p>
+&lt;p>The &lt;a href="https://github.com/OpenTermsArchive/dataset-publisher">dataset publisher&lt;/a> module publishes the datasets of a collection to GitHub or GitLab releases and to &lt;a href="https://www.data.gouv.fr/">data.gouv.fr&lt;/a>. It reads the latest dataset that the engine generates with &lt;a href="https://docs.opentermsarchive.org/api/cli/#publishing-dataset">&lt;code>ota dataset&lt;/code>&lt;/a> and exposes through the &lt;a href="https://docs.opentermsarchive.org/api/collection/">Collection API&lt;/a>, and publishes it to the platforms that do not hold it yet.&lt;/p>
 &lt;h2 id="prerequisites">
  
  &lt;a class="title-link" href="#prerequisites">
@@ -2510,16 +2747,17 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
 
  
 &lt;/h2>
+&lt;p>Before starting, ensure you have:&lt;/p>
 &lt;ul>
-&lt;li>A &lt;a href="https://www.data.gouv.fr/">data.gouv.fr&lt;/a> account&lt;/li>
-&lt;li>An API key from your data.gouv.fr account settings&lt;/li>
-&lt;li>Either an existing dataset or an organization where you can create datasets&lt;/li>
+&lt;li>An engine of version 16.0.0 or later, generating datasets with &lt;code>ota dataset --schedule&lt;/code>, and its Collection API running&lt;/li>
+&lt;li>For GitHub or GitLab, a token of an account allowed to create releases in the versions repository&lt;/li>
+&lt;li>For data.gouv.fr, an API key of an account that can create datasets in an organization or update an existing dataset&lt;/li>
 &lt;/ul>
-&lt;h2 id="choose-your-approach">
+&lt;h2 id="install-the-module">
  
- &lt;a class="title-link" href="#choose-your-approach">
+ &lt;a class="title-link" href="#install-the-module">
  
- Choose your approach
+ Install the module
  
  &lt;i class="title-anchor icon" data-lucide="link">&lt;/i>
  &lt;/a>
@@ -2527,7 +2765,9 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
 
  
 &lt;/h2>
-&lt;p>There are two ways to publish datasets to data.gouv.fr:&lt;/p></description></item><item><title>How to terminate a service</title><link>https://docs.opentermsarchive.org/terms/how-to/terminate-a-service/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.opentermsarchive.org/terms/how-to/terminate-a-service/</guid><description>&lt;h1 id="how-to-terminate-a-service">
+&lt;ol>
+&lt;li>
+&lt;p>Add the module to the dependencies of the collection, at its root, next to the engine:&lt;/p></description></item><item><title>How to terminate a service</title><link>https://docs.opentermsarchive.org/terms/how-to/terminate-a-service/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.opentermsarchive.org/terms/how-to/terminate-a-service/</guid><description>&lt;h1 id="how-to-terminate-a-service">
  
  How to terminate a service
  
