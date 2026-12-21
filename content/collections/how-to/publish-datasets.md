@@ -1,121 +1,115 @@
 ---
-title: Publish to data.gouv.fr
+title: Publish datasets
 weight: 6
 aliases:
   - /collections/how-to/publish-to-datagouv/
 ---
 
-# How to publish datasets to data.gouv.fr
+# How to publish datasets
 
-This guide explains how to configure your collection to automatically publish datasets to [data.gouv.fr](https://www.data.gouv.fr/), the French government's open data platform.
+The [dataset publisher](https://github.com/OpenTermsArchive/dataset-publisher) module publishes the datasets of a collection to GitHub or GitLab releases and to [data.gouv.fr](https://www.data.gouv.fr/). It reads the latest dataset that the engine generates with [`ota dataset`]({{< relref "api/cli#publishing-dataset" >}}) and exposes through the [Collection API]({{< relref "api/collection" >}}), and publishes it to the platforms that do not hold it yet.
 
 ## Prerequisites
 
-- A [data.gouv.fr](https://www.data.gouv.fr/) account
-- An API key from your data.gouv.fr account settings
-- Either an existing dataset or an organization where you can create datasets
+Before starting, ensure you have:
 
-## Choose your approach
+- An engine of version 16.0.0 or later, generating datasets with `ota dataset --schedule`, and its Collection API running
+- For GitHub or GitLab, a token of an account allowed to create releases in the versions repository
+- For data.gouv.fr, an API key of an account that can create datasets in an organization or update an existing dataset
 
-There are two ways to publish datasets to data.gouv.fr:
+## Install the module
 
-### Option 1: Automatically create a dataset in an organization
+1. Add the module to the dependencies of the collection, at its root, next to the engine:
 
-This approach is suitable when you want the system to automatically create and manage the dataset within your organization.
+   ```shell
+   npm install @opentermsarchive/dataset-publisher
+   ```
 
-1. Find your organization on [data.gouv.fr](https://www.data.gouv.fr/) (or [demo.data.gouv.fr](https://demo.data.gouv.fr/) for testing)
-2. Copy the organization ID or slug from the URL (e.g., `open-terms-archive`)
-3. Add it to your configuration at `dataset.datagouv.organizationIdOrSlug`
-4. Set `dataset.title` in your configuration (this will be used as the dataset title)
+2. Add the following scripts to the `package.json` of the collection:
 
-The dataset will be automatically created if it doesn't already exist in the organization.
+   ```json
+   {
+     "scripts": {
+       "dataset-publisher": "ota-dataset-publisher publish",
+       "dataset-publisher:schedule": "npm run dataset-publisher -- --schedule"
+     }
+   }
+   ```
 
-### Option 2: Use an existing dataset
+3. Configure the module in the `config/production.json` of the collection, with the URL of the Collection API and the options of the [platforms](#configure-the-platforms). All options are detailed in the [configuration reference]({{< relref "collections/reference/configuration#dataset-publisher" >}}):
 
-This approach is suitable when you already have a dataset created on data.gouv.fr and want to update it automatically.
+   ```json
+   {
+     "@opentermsarchive/dataset-publisher": {
+       "collectionApi": {
+         "url": "http://127.0.0.1:3000/collection-api/v1"
+       }
+     }
+   }
+   ```
 
-1. Create a dataset on [data.gouv.fr](https://www.data.gouv.fr/) (or [demo.data.gouv.fr](https://demo.data.gouv.fr/) for testing)
-2. Copy the dataset ID from the Informations tab on the dataset page (e.g., `6914a64b17a0a61222`)
-3. Add it to your configuration at `dataset.datagouv.datasetId`
+4. Add the module to the `pm2.config.cjs` of the collection so that it runs alongside the engine:
 
-## Configure your collection
+   ```js
+   {
+     name: 'ota-dataset-publisher',
+     script: 'npm',
+     args: 'run dataset-publisher:schedule',
+     min_uptime: '10s',
+     max_restarts: 10,
+     restart_delay: 60 * 60 * 1000, // likely related to a platform availability problem that will take some time to be fixed
+     exponential_backoff_restart_delay: true,
+     log_date_format: "YYYY-MM-DDTHH:mm:ssZ"
+   }
+   ```
 
-### 1. Add configuration settings
+## Configure the platforms
 
-In your collection's configuration file (e.g., `config/production.json`), add the `datagouv` settings under the `dataset` section:
+The module publishes to each platform whose token is provided in the `.env` file of the collection, see the [environment variables reference]({{< relref "collections/reference/environment-variables#dataset-publisher" >}}).
 
-**For Option 1 (automatic creation):**
+### GitHub or GitLab releases
+
+Set `versionsRepositoryURL` to the URL of the versions repository, in which the releases are created, and provide the token as `OTA_DATASET_PUBLISHER_GITHUB_TOKEN` or `OTA_DATASET_PUBLISHER_GITLAB_TOKEN`. On GitLab, also set `gitlab.apiBaseURL`:
 
 ```json
 {
-  "dataset": {
-    "title": "<collection_name> collection dataset",
-    "datagouv": {
-      "organizationIdOrSlug": "open-terms-archive"
+  "@opentermsarchive/dataset-publisher": {
+    "versionsRepositoryURL": "https://gitlab.com/<organization>/<collection_id>-versions",
+    "gitlab": {
+      "apiBaseURL": "https://gitlab.com/api/v4"
     }
   }
 }
 ```
 
-**For Option 2 (existing dataset):**
+### data.gouv.fr
+
+Set either `datagouv.organizationIdOrSlug`, for the module to create the dataset in an organization, or `datagouv.datasetId`, to update an existing dataset, and `datagouv.frequency` to how often the engine generates a dataset. Provide the API key as `OTA_DATASET_PUBLISHER_DATAGOUV_API_KEY`:
 
 ```json
 {
-  "dataset": {
-    "title": "<collection_name> collection dataset",
-    "datagouv": {
-      "datasetId": "6914a64b17a0a91bb0a61222"
-    }
-  }
-}
-```
-
-### 2. Configure for testing (optional)
-
-If you want to test with the demo environment first, add `useDemo`:
-
-```json
-{
-  "dataset": {
-    "title": "<collection_name> collection dataset",
+  "@opentermsarchive/dataset-publisher": {
     "datagouv": {
       "organizationIdOrSlug": "open-terms-archive",
-      "useDemo": true
+      "frequency": "weekly"
     }
   }
 }
 ```
 
-### 3. Set the API key
+To try the configuration on [demo.data.gouv.fr](https://demo.data.gouv.fr/) first, add `"useDemo": true` to the `datagouv` entry.
 
-Create a `.env` file at the root of your collection repository (if it doesn't already exist) and add your data.gouv.fr API key:
+## Publish datasets
 
-```
-OTA_ENGINE_DATAGOUV_API_KEY=your_api_key_here
-```
+To check the configuration, publish the latest dataset once with `npm run dataset-publisher`. Once deployed, `npm run dataset-publisher:schedule` publishes it right away, then checks for a new one every hour by default. The module refuses to start if its configuration is incomplete or if the Collection API cannot be reached, so that a misconfiguration is noticed on deployment. See the [command line interface reference]({{< relref "api/cli#publishing-datasets-to-platforms" >}}).
 
-## Test your configuration
+## Migrate from the engine publishing
 
-You can test your configuration by manually publishing a dataset:
+Up to now, the engine published the dataset itself when `ota dataset` ran with the `--publish` option. To migrate a collection, with any engine from version 16.0.0:
 
-```bash
-npx ota dataset --publish
-```
+1. Install the module as described above.
+2. In the same change, remove `--publish` from the `dataset:schedule` script of the `package.json`, so that the dataset is not published twice.
+3. From `@opentermsarchive/engine.dataset` to `@opentermsarchive/dataset-publisher`, move `datagouv`, move `apiBaseURL` to `gitlab.apiBaseURL`, and copy `versionsRepositoryURL`, which the engine still uses. Keep the other entries in the engine configuration.
+4. In the `.env` file, rename `OTA_ENGINE_GITHUB_TOKEN`, `OTA_ENGINE_GITLAB_RELEASES_TOKEN` and `OTA_ENGINE_DATAGOUV_API_KEY` to `OTA_DATASET_PUBLISHER_GITHUB_TOKEN`, `OTA_DATASET_PUBLISHER_GITLAB_TOKEN` and `OTA_DATASET_PUBLISHER_DATAGOUV_API_KEY`. With an engine older than 17.0.0, keep `OTA_ENGINE_GITHUB_TOKEN` as well, as its reporter still uses it.
 
-This will create and publish a dataset to data.gouv.fr. Check the output to verify the dataset was published successfully.
-
-## Set up automatic publishing
-
-To automatically publish datasets on a schedule, use the `--schedule` flag:
-
-```bash
-npx ota dataset --schedule --publish
-```
-
-This will publish datasets according to the schedule defined in your configuration (by default, every Monday at 8:30 AM). The latest generated dataset is also kept locally and served by the [Collection API]({{< relref "api/collection" >}}).
-
-## Publishing to multiple platforms
-
-data.gouv.fr publishing can be used alongside GitHub or GitLab releases. Simply configure both platforms and datasets will be published to all configured platforms simultaneously.
-
-See the [configuration reference]({{< relref "collections/reference/configuration#datagouv-fr-publishing" >}}) for all available options.
+The datasets already published by the engine are not published again.
