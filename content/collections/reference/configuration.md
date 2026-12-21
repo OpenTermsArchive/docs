@@ -467,9 +467,9 @@ The following options configure the [dataset publisher]({{< relref "collections/
     anchorPrefix="dataset-publisher"
     name="versionsRepositoryURL"
     type="string"
-    description="URL of the versions repository, in which the releases are created."
+    description="URL of the versions repository, in which the GitHub or GitLab releases are created, and to which the release notes and the data.gouv.fr description link."
     example="https://github.com/OpenTermsArchive/demo-versions"
-    required="for GitHub and GitLab"
+    required=true
 />}}
 
 {{< refItem

@@ -67,9 +67,11 @@ Before starting, ensure you have:
 
 The module publishes to each platform whose token is provided in the `.env` file of the collection, see the [environment variables reference]({{< relref "collections/reference/environment-variables#dataset-publisher" >}}).
 
+Whatever the platforms, set `versionsRepositoryURL` to the URL of the versions repository: the GitHub or GitLab releases are created in it, and the release notes and the data.gouv.fr description link to it.
+
 ### GitHub or GitLab releases
 
-Set `versionsRepositoryURL` to the URL of the versions repository, in which the releases are created, and provide the token as `OTA_DATASET_PUBLISHER_GITHUB_TOKEN` or `OTA_DATASET_PUBLISHER_GITLAB_TOKEN`. On GitLab, also set `gitlab.apiBaseURL`:
+Provide the token as `OTA_DATASET_PUBLISHER_GITHUB_TOKEN` or `OTA_DATASET_PUBLISHER_GITLAB_TOKEN`. On GitLab, also set `gitlab.apiBaseURL`:
 
 ```json
 {
@@ -89,6 +91,7 @@ Set either `datagouv.organizationIdOrSlug`, for the module to create the dataset
 ```json
 {
   "@opentermsarchive/dataset-publisher": {
+    "versionsRepositoryURL": "https://github.com/<organization>/<collection_id>-versions",
     "datagouv": {
       "organizationIdOrSlug": "open-terms-archive",
       "frequency": "weekly"
