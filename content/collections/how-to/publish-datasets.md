@@ -1,6 +1,8 @@
 ---
 title: Publish to data.gouv.fr
 weight: 6
+aliases:
+  - /collections/how-to/publish-to-datagouv/
 ---
 
 # How to publish datasets to data.gouv.fr
