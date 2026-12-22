@@ -14,15 +14,18 @@ Memos are short explanations of a specific change in some terms of a service.
 ## Structure
 
 A memo consists of:
+
 - a [title](#title);
 
 followed by the following metadata elements:
+
 - a [service name](#service-name);
 - a [terms type](#terms-types);
 - a [change date](#change-date);
 - an optional [topic](#topic-optional);
 
 and contains:
+
 - a [body text](#body-text);
 - an optional [context](#context-optional).
 
@@ -100,7 +103,6 @@ Changes can sometimes address several topics at once, making it difficult to nar
 > Hate Speech
 
 > Algorithmic Accountability
-
 
 ## Body text
 

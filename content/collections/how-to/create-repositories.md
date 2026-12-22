@@ -6,6 +6,7 @@ weight: 2
 # How to create collection repositories
 
 Collections in Open Terms Archive rely on three Git repositories to hold the data, and optionally a fourth one to publish tracking results:
+
 - Declarations repository: stores the declarations that define terms to track
 - Snapshots repository: stores raw snapshots of tracked terms
 - Versions repository: stores processed versions of tracked terms
@@ -16,6 +17,7 @@ This guide assumes you use GitHub. For other Git platforms, adapt these steps ac
 ## Prerequisites
 
 Before starting, ensure you have:
+
 - A GitHub account with permissions to create repositories
 - Your collection ID and name defined
 - Your collection metadata prepared

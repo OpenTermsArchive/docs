@@ -15,15 +15,18 @@ Les mémos sont de courtes explications sur un changement observé dans les cond
 ## Structure
 
 Un mémo se compose :
+
 - d’un [titre](#titre) ;
 
 suivi des éléments de métadonnées suivants :
+
 - un [nom de service](#nom-du-service) ;
 - un [type de termes](#type-de-termes) ;
 - une [date de modification](#date-de-modification) ;
 - un [thème](#thème-facultatif) facultatif ;
 
 et contient :
+
 - un [corps de texte](#corps-de-texte) ;
 - un [contexte](#contexte-facultatif) facultatif.
 

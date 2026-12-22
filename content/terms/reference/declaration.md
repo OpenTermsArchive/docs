@@ -30,6 +30,7 @@ Please note, the terms type may differ from the exact name provided by the servi
     required=true
     reference="[Terms Types](https://github.com/OpenTermsArchive/terms-types)."
 >}}
+
 ```json
 "terms": {
     "Terms of Service": {
@@ -42,6 +43,7 @@ Please note, the terms type may differ from the exact name provided by the servi
     }
 }
 ```
+
 {{< /refItem >}}
 
 ---
@@ -64,15 +66,19 @@ The way to select the parts of the document to extract. Can be:
 
 - a CSS selector string. See the [CSS Selectors specification](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)
 - a range selector object. See the [range selector]({{< relref \"#range-selector\" >}}) section
-- an array of those`
+- an array of those
+
+`
     required="required for HTML documents"
 >}}
 As a direct CSS selector:
+
 ```json
 "select": "#article-contents"
 ```
 
 As a range selector object:
+
 ```json
 "select": {
     "startBefore": "h1",
@@ -81,6 +87,7 @@ As a range selector object:
 ```
 
 As an array of those:
+
 ```json
 "select": [
     "#article-contents",
@@ -90,6 +97,7 @@ As an array of those:
     }
 ]
 ```
+
 {{< /refItem >}}
 
 {{< refItem
@@ -110,14 +118,18 @@ The way to remove the parts of the document that are not part of the terms and c
 
 - a CSS selector string. See the [CSS Selectors specification](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)
 - a range selector object. See the [range selector]({{< relref \"#range-selector\" >}}) section
-- an array of those`
+- an array of those
+
+`
 >}}
 As a direct CSS selector:
+
 ```json
 "remove": ".nav, .breadcrumb"
 ```
 
 As a range selector object:
+
 ```json
 "remove": {
     "startBefore": ".nav",
@@ -126,6 +138,7 @@ As a range selector object:
 ```
 
 As an array of those:
+
 ```json
 "remove": [
     ".nav, .breadcrumb",
@@ -135,6 +148,7 @@ As an array of those:
     }
 ]
 ```
+
 {{< /refItem >}}
 
 {{< refItem
@@ -142,6 +156,7 @@ As an array of those:
     type="array of strings or objects"
     description="Array of filter functions to apply. Each item can be either a string (function name) or an object (function name as key, parameters as value). Functions will be executed in the order of the array. See the [Filters]({{< relref \"terms/reference/filters\" >}}) section for more information."
 >}}
+
 ```json
 "filter": [
     "filterName1",
@@ -150,6 +165,7 @@ As an array of those:
     }
 ]
 ```
+
 {{< /refItem >}}
 
 {{< refItem
@@ -161,6 +177,7 @@ An array of terms declaration objects that will be combined into a single terms 
 Common properties (can be a combination of "select", "remove", "filter" and "executeClientScripts") that are shared across all source documents can be factorized by declaring them at the root level of the terms declaration.
     `
 >}}
+
 ```json
 "combine": [
     {
@@ -175,6 +192,7 @@ Common properties (can be a combination of "select", "remove", "filter" and "exe
     }
 ]
 ```
+
 {{< /refItem >}}
 
 ---
