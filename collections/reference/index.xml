@@ -39,6 +39,7 @@
 &lt;/h1>
 &lt;p>This reference documentation details all available metadata fields that can be specified in a collection&amp;rsquo;s metadata file.&lt;/p>
 &lt;p>The examples given throughout this reference can be seen in context in the &lt;a href="https://github.com/OpenTermsArchive/demo-declarations/blob/main/metadata.yml">complete metadata file&lt;/a> and rendered in the &lt;a href="https://opentermsarchive.org/en/collections/demo/">collection page&lt;/a> of the Demo collection.&lt;/p>
+&lt;!-- markdownlint-disable MD037 -->
 &lt;!-- GENERATED DOCUMENTATION DO NOT EDIT THE FOLLOWING SECTION MANUALLY -->
 &lt;h2 id="fields">
  
@@ -1032,6 +1033,7 @@
 
  
 &lt;/h2>
+&lt;!-- markdownlint-disable MD037 -->
 
 
 
@@ -1069,6 +1071,7 @@
 &lt;/div>
 
 
+&lt;!-- markdownlint-enable MD037 -->
 
 
 
@@ -1737,7 +1740,7 @@
  
 &lt;/h1>
 &lt;p>This reference documentation outlines the different status levels that a collection can have within the system. Understanding these statuses is crucial for users to assess a collection&amp;rsquo;s quality and reliability.&lt;/p>
-&lt;h3 id="active">
+&lt;h2 id="active">
  
  &lt;a class="title-link" href="#active">
  
@@ -1748,7 +1751,7 @@
  
 
  
-&lt;/h3>
+&lt;/h2>
 &lt;p>The optimal operational state for a collection.&lt;/p>
 &lt;ul>
 &lt;li>The collection saves records regularly through actively maintained and updated terms declarations. The number of tracked terms remains stable or increases over time. The versions quality is high.&lt;/li>
@@ -1756,7 +1759,7 @@
 &lt;li>All &lt;a href="https://docs.opentermsarchive.org/collections/reference/roles/">roles&lt;/a> are fulfilled.&lt;/li>
 &lt;/ul>
 &lt;hr>
-&lt;h3 id="abandoned">
+&lt;h2 id="abandoned">
  
  &lt;a class="title-link" href="#abandoned">
  
@@ -1767,5 +1770,5 @@
  
 
  
-&lt;/h3>
+&lt;/h2>
 &lt;p>Collection may be functional but shows clear signs of neglect.&lt;/p></description></item></channel></rss>

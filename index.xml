@@ -183,6 +183,8 @@
 
  
 &lt;/h2>
+&lt;!-- markdownlint-disable MD029 -->
+&lt;!-- The numbering continues from one step to the next -->
 &lt;h3 id="step-1-set-up-the-directory-structure">
  
  &lt;a class="title-link" href="#step-1-set-up-the-directory-structure">
@@ -524,6 +526,7 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
 &lt;/h1>
 &lt;p>This reference documentation details all available metadata fields that can be specified in a collection&amp;rsquo;s metadata file.&lt;/p>
 &lt;p>The examples given throughout this reference can be seen in context in the &lt;a href="https://github.com/OpenTermsArchive/demo-declarations/blob/main/metadata.yml">complete metadata file&lt;/a> and rendered in the &lt;a href="https://opentermsarchive.org/en/collections/demo/">collection page&lt;/a> of the Demo collection.&lt;/p>
+&lt;!-- markdownlint-disable MD037 -->
 &lt;!-- GENERATED DOCUMENTATION DO NOT EDIT THE FOLLOWING SECTION MANUALLY -->
 &lt;h2 id="fields">
  
@@ -1632,6 +1635,7 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
 
  
 &lt;/h2>
+&lt;!-- markdownlint-disable MD037 -->
 
 
 
@@ -1669,6 +1673,7 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
 &lt;/div>
 
 
+&lt;!-- markdownlint-enable MD037 -->
 
 
 
@@ -2513,9 +2518,8 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
  
 &lt;/h2>
 &lt;ol>
-&lt;li>Announce the intention to terminate the collection in the &lt;a href="https://docs.opentermsarchive.org/federation/how-to/join/">community chat&lt;/a> to inform users and make potential new maintainers aware. Give at least one month notice to that others have time to share their intention to take over the collection before proceeding to the next step.&lt;/li>
-&lt;/ol>
-&lt;p>If no-one has come forward after one month, you can proceed to the next step.&lt;/p></description></item><item><title>How to rename a service</title><link>https://docs.opentermsarchive.org/terms/how-to/rename-a-service/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.opentermsarchive.org/terms/how-to/rename-a-service/</guid><description>&lt;h1 id="how-to-rename-a-service">
+&lt;li>
+&lt;p>Announce the intention to terminate the collection in the &lt;a href="https://docs.opentermsarchive.org/federation/how-to/join/">community chat&lt;/a> to inform users and make potential new maintainers aware. Give at least one month notice to that others have time to share their intention to take over the collection before proceeding to the next step.&lt;/p></description></item><item><title>How to rename a service</title><link>https://docs.opentermsarchive.org/terms/how-to/rename-a-service/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.opentermsarchive.org/terms/how-to/rename-a-service/</guid><description>&lt;h1 id="how-to-rename-a-service">
  
  How to rename a service
  
@@ -2530,7 +2534,7 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
  
 &lt;/h1>
 &lt;p>This reference documentation outlines the different status levels that a collection can have within the system. Understanding these statuses is crucial for users to assess a collection&amp;rsquo;s quality and reliability.&lt;/p>
-&lt;h3 id="active">
+&lt;h2 id="active">
  
  &lt;a class="title-link" href="#active">
  
@@ -2541,7 +2545,7 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
  
 
  
-&lt;/h3>
+&lt;/h2>
 &lt;p>The optimal operational state for a collection.&lt;/p>
 &lt;ul>
 &lt;li>The collection saves records regularly through actively maintained and updated terms declarations. The number of tracked terms remains stable or increases over time. The versions quality is high.&lt;/li>
@@ -2549,7 +2553,7 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
 &lt;li>All &lt;a href="https://docs.opentermsarchive.org/collections/reference/roles/">roles&lt;/a> are fulfilled.&lt;/li>
 &lt;/ul>
 &lt;hr>
-&lt;h3 id="abandoned">
+&lt;h2 id="abandoned">
  
  &lt;a class="title-link" href="#abandoned">
  
@@ -2560,7 +2564,7 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
  
 
  
-&lt;/h3>
+&lt;/h2>
 &lt;p>Collection may be functional but shows clear signs of neglect.&lt;/p></description></item><item><title>Take over a collection</title><link>https://docs.opentermsarchive.org/collections/how-to/take-over/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.opentermsarchive.org/collections/how-to/take-over/</guid><description>&lt;h1 id="how-to-take-over-a-collection">
  
  How to take over a collection
