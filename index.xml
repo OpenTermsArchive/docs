@@ -480,7 +480,7 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
  
 &lt;/h1>
 &lt;p>As Open Terms Archive is decentralised, each instance embarks its own API. The documentation relevant to the specific version of the engine on that instance is provided on that instance itself.&lt;/p>
-&lt;p>The Collection API exposes data over HTTP: versioning data in JSON format, &lt;a href="https://docs.opentermsarchive.org/terms/how-to/be-notified/">Atom feeds&lt;/a> for subscription, and the metadata and archive of the latest &lt;a href="https://docs.opentermsarchive.org/api/cli/#publishing-dataset">dataset&lt;/a> generated on the instance. Its &lt;a href="https://swagger.io/specification/">OpenAPI&lt;/a> specification can be found at &lt;code>http://localhost:&amp;lt;port&amp;gt;/&amp;lt;basePath&amp;gt;/&amp;lt;API version&amp;gt;/docs&lt;/code>.&lt;/p></description></item><item><title>Create repositories</title><link>https://docs.opentermsarchive.org/collections/how-to/create-repositories/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.opentermsarchive.org/collections/how-to/create-repositories/</guid><description>&lt;h1 id="how-to-create-collection-repositories">
+&lt;p>The Collection API exposes data over HTTP: versioning data in JSON format, &lt;a href="https://docs.opentermsarchive.org/terms/how-to/be-notified/">Atom feeds&lt;/a> for subscription, and the metadata and archive of the latest &lt;a href="https://docs.opentermsarchive.org/api/cli/#exporting-dataset">dataset&lt;/a> generated on the instance. Its &lt;a href="https://swagger.io/specification/">OpenAPI&lt;/a> specification can be found at &lt;code>http://localhost:&amp;lt;port&amp;gt;/&amp;lt;basePath&amp;gt;/&amp;lt;API version&amp;gt;/docs&lt;/code>.&lt;/p></description></item><item><title>Create repositories</title><link>https://docs.opentermsarchive.org/collections/how-to/create-repositories/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.opentermsarchive.org/collections/how-to/create-repositories/</guid><description>&lt;h1 id="how-to-create-collection-repositories">
  
  How to create collection repositories
  
@@ -1948,102 +1948,6 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
 
 
 
-&lt;div class="refItem" id="ref-ota-engine-github-token">
- &lt;div class="refItem-name">
- &lt;code>OTA_ENGINE_GITHUB_TOKEN&lt;/code>
- &lt;span class="refItem-type">string&lt;/span>
- 
- &lt;a class="refItem-anchor" href="#ref-ota-engine-github-token">
- &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
- &lt;/a>
- &lt;/div>
- &lt;div class="refItem-description">GitHub token for dataset publishing with &lt;code>ota dataset --publish&lt;/code>. If both GitHub and GitLab tokens are configured, GitHub takes precedence. Renamed &lt;code>OTA_DATASET_PUBLISHER_GITHUB_TOKEN&lt;/code> in the dataset publisher.&lt;/div>
- &lt;div class="refItem-details refItem-details__">
- 
- 
- 
- 
- &lt;/div>
-&lt;/div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-&lt;div class="refItem" id="ref-ota-engine-gitlab-releases-token">
- &lt;div class="refItem-name">
- &lt;code>OTA_ENGINE_GITLAB_RELEASES_TOKEN&lt;/code>
- &lt;span class="refItem-type">string&lt;/span>
- 
- &lt;a class="refItem-anchor" href="#ref-ota-engine-gitlab-releases-token">
- &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
- &lt;/a>
- &lt;/div>
- &lt;div class="refItem-description">GitLab token for dataset publishing with &lt;code>ota dataset --publish&lt;/code>. Used only if GitHub token is not configured. Renamed &lt;code>OTA_DATASET_PUBLISHER_GITLAB_TOKEN&lt;/code> in the dataset publisher.&lt;/div>
- &lt;div class="refItem-details refItem-details__">
- 
- 
- 
- 
- &lt;/div>
-&lt;/div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-&lt;div class="refItem" id="ref-ota-engine-datagouv-api-key">
- &lt;div class="refItem-name">
- &lt;code>OTA_ENGINE_DATAGOUV_API_KEY&lt;/code>
- &lt;span class="refItem-type">string&lt;/span>
- 
- &lt;a class="refItem-anchor" href="#ref-ota-engine-datagouv-api-key">
- &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
- &lt;/a>
- &lt;/div>
- &lt;div class="refItem-description">API key for data.gouv.fr dataset publishing with &lt;code>ota dataset --publish&lt;/code>. Renamed &lt;code>OTA_DATASET_PUBLISHER_DATAGOUV_API_KEY&lt;/code> in the dataset publisher.&lt;/div>
- &lt;div class="refItem-details refItem-details__">
- 
- 
- 
- 
- &lt;/div>
-&lt;/div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 &lt;div class="refItem" id="ref-ota-engine-fetcher-no-sandbox">
  &lt;div class="refItem-name">
  &lt;code>OTA_ENGINE_FETCHER_NO_SANDBOX&lt;/code>
@@ -2117,7 +2021,7 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
  &lt;i class="refItem-anchor-icon icon" data-lucide="link">&lt;/i>
  &lt;/a>
  &lt;/div>
- &lt;div class="refItem-description">Proxy URL for the engine&amp;rsquo;s outgoing HTTPS traffic, such as document fetching and dataset publishing to GitLab. The lowercase &lt;code>https_proxy&lt;/code> variable is also supported and takes precedence.&lt;/div>
+ &lt;div class="refItem-description">Proxy URL for the engine&amp;rsquo;s outgoing HTTPS traffic, such as document fetching. The lowercase &lt;code>https_proxy&lt;/code> variable is also supported and takes precedence.&lt;/div>
  &lt;div class="refItem-details refItem-details__">
  
  
@@ -2734,7 +2638,7 @@ content filters, raw content data, and MIME type information.&lt;/p></descriptio
 
  
 &lt;/h1>
-&lt;p>The &lt;a href="https://github.com/OpenTermsArchive/dataset-publisher">dataset publisher&lt;/a> module publishes the datasets of a collection to GitHub or GitLab releases and to &lt;a href="https://www.data.gouv.fr/">data.gouv.fr&lt;/a>. It reads the latest dataset that the engine generates with &lt;a href="https://docs.opentermsarchive.org/api/cli/#publishing-dataset">&lt;code>ota dataset&lt;/code>&lt;/a> and exposes through the &lt;a href="https://docs.opentermsarchive.org/api/collection/">Collection API&lt;/a>, and publishes it to the platforms that do not hold it yet.&lt;/p>
+&lt;p>The &lt;a href="https://github.com/OpenTermsArchive/dataset-publisher">dataset publisher&lt;/a> module publishes the datasets of a collection to GitHub or GitLab releases and to &lt;a href="https://www.data.gouv.fr/">data.gouv.fr&lt;/a>. It reads the latest dataset that the engine generates with &lt;a href="https://docs.opentermsarchive.org/api/cli/#exporting-dataset">&lt;code>ota dataset&lt;/code>&lt;/a> and exposes through the &lt;a href="https://docs.opentermsarchive.org/api/collection/">Collection API&lt;/a>, and publishes it to the platforms that do not hold it yet.&lt;/p>
 &lt;h2 id="prerequisites">
  
  &lt;a class="title-link" href="#prerequisites">

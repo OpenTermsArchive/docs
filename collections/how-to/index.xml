@@ -150,7 +150,7 @@
 
  
 &lt;/h1>
-&lt;p>The &lt;a href="https://github.com/OpenTermsArchive/dataset-publisher">dataset publisher&lt;/a> module publishes the datasets of a collection to GitHub or GitLab releases and to &lt;a href="https://www.data.gouv.fr/">data.gouv.fr&lt;/a>. It reads the latest dataset that the engine generates with &lt;a href="https://docs.opentermsarchive.org/api/cli/#publishing-dataset">&lt;code>ota dataset&lt;/code>&lt;/a> and exposes through the &lt;a href="https://docs.opentermsarchive.org/api/collection/">Collection API&lt;/a>, and publishes it to the platforms that do not hold it yet.&lt;/p>
+&lt;p>The &lt;a href="https://github.com/OpenTermsArchive/dataset-publisher">dataset publisher&lt;/a> module publishes the datasets of a collection to GitHub or GitLab releases and to &lt;a href="https://www.data.gouv.fr/">data.gouv.fr&lt;/a>. It reads the latest dataset that the engine generates with &lt;a href="https://docs.opentermsarchive.org/api/cli/#exporting-dataset">&lt;code>ota dataset&lt;/code>&lt;/a> and exposes through the &lt;a href="https://docs.opentermsarchive.org/api/collection/">Collection API&lt;/a>, and publishes it to the platforms that do not hold it yet.&lt;/p>
 &lt;h2 id="prerequisites">
  
  &lt;a class="title-link" href="#prerequisites">
