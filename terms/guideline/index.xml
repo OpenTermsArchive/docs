@@ -18,7 +18,7 @@
 
  
 &lt;/h2>
-&lt;p>Selectors are used in the &lt;a href="https://docs.opentermsarchive.org/terms/reference/#select">&lt;code>select&lt;/code>&lt;/a> and &lt;a href="https://docs.opentermsarchive.org/terms/reference/#remove">&lt;code>remove&lt;/code>&lt;/a> keys of an Open Terms Archive declaration.&lt;/p>
+&lt;p>Selectors are used in the &lt;a href="https://docs.opentermsarchive.org/terms/reference/declaration/#ref-select">&lt;code>select&lt;/code>&lt;/a> and &lt;a href="https://docs.opentermsarchive.org/terms/reference/declaration/#ref-remove">&lt;code>remove&lt;/code>&lt;/a> keys of an Open Terms Archive declaration.&lt;/p>
 &lt;p>The “selectors” referred to are defined by the &lt;a href="https://www.w3.org/TR/selectors/">W3C Selectors standard&lt;/a>, more commonly known as “CSS Selectors”.&lt;/p>
 &lt;p>An easy-to-read introduction to CSS Selectors can be found on &lt;a href="https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Selectors">MDN web docs&lt;/a>.&lt;/p></description></item><item><title>Declaring terms</title><link>https://docs.opentermsarchive.org/terms/guideline/declaring/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.opentermsarchive.org/terms/guideline/declaring/</guid><description>&lt;h1 id="declaring-terms">
  
