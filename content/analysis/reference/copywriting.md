@@ -150,7 +150,7 @@ Source: [June 23, 2022 Memo on French Elections](https://sh1.sendinblue.com/aijg
 
 > **Midjourney strengthens policies on intellectual property infringements**
 >
-> *Midjourney ▪ Terms of Service ▪ December 23, 2023 ▪ Copyright*
+> _Midjourney ▪ Terms of Service ▪ December 23, 2023 ▪ Copyright_
 >
 > Midjourney introduced an explicit [prohibition](https://github.com/OpenTermsArchive/GenAI-versions/commit/2cb30a2b4b338a4dffbeab9add8262cec78a3062) regarding the infringement of others’ intellectual property rights in its conditions for service availability and quality, mentioning the possibility of legal action and permanent ban from the service.
 >
@@ -160,6 +160,6 @@ Source: [June 23, 2022 Memo on French Elections](https://sh1.sendinblue.com/aijg
 
 > **Instagram adds a posting ban to protect copyright**
 >
-> *Instagram ▪ Community Guidelines ▪ March 28, 2022 ▪ Copyright*
+> _Instagram ▪ Community Guidelines ▪ March 28, 2022 ▪ Copyright_
 >
 > On March 28, Instagram [updated](https://github.com/OpenTermsArchive/france-elections-versions/commit/1be4b836e3012344558b60d8f9f871bc42cfa4ca?short_path=c108c01#diff-c108c013f0b8769389f20259465cb81324e805f4334bcda6931344e16f999441) its intellectual property community rules, prohibiting the posting of content that ‘facilitates copyright infringement through unauthorized devices or services.’ The text presents a list of cases in which users would risk infringing the copyright of a third party or even merely ‘facilitating’ such infringement, even if they did not intend to do so. After the previously listed cases, which include ‘you purchased or downloaded the content’ or ‘you saw others post the same content,’ Instagram adds that users risk infringing copyright if they ‘use an unauthorized streaming device or service (examples: a “jailbroken” or “loaded” app or service).’
