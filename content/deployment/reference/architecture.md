@@ -48,7 +48,7 @@ The deployment process uses a dedicated SSH key pair, `ota-deploy`, for secure s
 
 A separate collection-specific SSH key pair, `<collection_name>-key`, enables the engine to perform GitHub actions as a bot user.
 
-Access to GitHub repositories is controlled through a fine-grained access token that provides specific permissions for repository management, provided to the engine as `OTA_ENGINE_GITHUB_TOKEN` to publish datasets and to the issue reporter as `OTA_ISSUE_REPORTER_GITHUB_TOKEN` to report tracking failures.
+Access to GitHub repositories is controlled through a fine-grained access token that provides specific permissions for repository management, provided to the [dataset publisher]({{< relref "collections/how-to/publish-datasets" >}}) as `OTA_DATASET_PUBLISHER_GITHUB_TOKEN` to publish datasets and to the issue reporter as `OTA_ISSUE_REPORTER_GITHUB_TOKEN` to report tracking failures.
 
 ### Secret management
 
