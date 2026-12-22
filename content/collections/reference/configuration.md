@@ -178,9 +178,9 @@ The dataset section configures how datasets are generated, stored and published.
 />}}
 
 {{< refItem
-    name="dataset.publishingSchedule"
+    name="dataset.exportSchedule"
     type="string"
-    description="Cron expression for dataset generation, and publishing when run with `--publish`. By default, it runs every Monday at 8:30 AM. If publishing to data.gouv.fr, remember to update the `datagouv.frequency` entry to match the actual generation frequency."
+    description="Cron expression for dataset generation, and publishing when run with `--publish`. By default, it runs every Monday at 8:30 AM. If publishing to data.gouv.fr, remember to update the `datagouv.frequency` entry to match the actual generation frequency. Named `dataset.publishingSchedule` before engine v18."
     default="30 8 * * MON"
 />}}
 
@@ -503,7 +503,7 @@ The following options configure the [dataset publisher]({{< relref "collections/
     anchorPrefix="dataset-publisher"
     name="datagouv.frequency"
     type="string"
-    description="Update frequency of the dataset on data.gouv.fr, matching the `dataset.publishingSchedule` of the engine. See the [data.gouv.fr API](https://www.data.gouv.fr/api/1/datasets/frequencies/) for all allowed values."
+    description="Update frequency of the dataset on data.gouv.fr, matching the `dataset.exportSchedule` of the engine. See the [data.gouv.fr API](https://www.data.gouv.fr/api/1/datasets/frequencies/) for all allowed values."
     example="weekly"
     required="for data.gouv.fr"
 />}}

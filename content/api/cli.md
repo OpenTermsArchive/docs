@@ -76,7 +76,7 @@ These environment variables can be defined in a [`.env` file]({{< relref "collec
 
 > **Note**: If both GitHub and GitLab tokens are configured, GitHub takes precedence. data.gouv.fr can be used alongside either GitHub or GitLab.
 
-To export, and optionally publish, the dataset on the schedule defined by `dataset.publishingSchedule` in the configuration:
+To export, and optionally publish, the dataset on the schedule defined by `dataset.exportSchedule` in the configuration:
 
 {{< refItem name="ota dataset --schedule [--publish] [--file <filename>]" description="Export, and optionally publish, the dataset on the schedule defined in the configuration" example="npx ota dataset --schedule --publish" />}}
 
