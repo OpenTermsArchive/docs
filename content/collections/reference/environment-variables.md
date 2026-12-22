@@ -11,17 +11,11 @@ This reference documentation details the environment variables used to configure
 
 {{< refItem name="OTA_ENGINE_SMTP_PASSWORD" type="string" description="SMTP password for email error notifications." />}}
 
-{{< refItem name="OTA_ENGINE_GITHUB_TOKEN" type="string" description="GitHub token for dataset publishing with `ota dataset --publish`. If both GitHub and GitLab tokens are configured, GitHub takes precedence. Renamed `OTA_DATASET_PUBLISHER_GITHUB_TOKEN` in the dataset publisher." />}}
-
-{{< refItem name="OTA_ENGINE_GITLAB_RELEASES_TOKEN" type="string" description="GitLab token for dataset publishing with `ota dataset --publish`. Used only if GitHub token is not configured. Renamed `OTA_DATASET_PUBLISHER_GITLAB_TOKEN` in the dataset publisher." />}}
-
-{{< refItem name="OTA_ENGINE_DATAGOUV_API_KEY" type="string" description="API key for data.gouv.fr dataset publishing with `ota dataset --publish`. Renamed `OTA_DATASET_PUBLISHER_DATAGOUV_API_KEY` in the dataset publisher." />}}
-
 {{< refItem name="OTA_ENGINE_FETCHER_NO_SANDBOX" type="string" description="Set to any value to launch the headless browser without its sandbox, for containerised environments such as Docker where the sandbox cannot run." />}}
 
 {{< refItem name="OTA_ENGINE_FETCHER_NO_HEADLESS" type="string" description="Set to any value to run the browser with a visible window instead of headless, which is useful for debugging fetching issues." />}}
 
-{{< refItem name="HTTPS_PROXY" type="string" description="Proxy URL for the engine's outgoing HTTPS traffic, such as document fetching and dataset publishing to GitLab. The lowercase `https_proxy` variable is also supported and takes precedence." />}}
+{{< refItem name="HTTPS_PROXY" type="string" description="Proxy URL for the engine's outgoing HTTPS traffic, such as document fetching. The lowercase `https_proxy` variable is also supported and takes precedence." />}}
 
 {{< refItem name="HTTP_PROXY" type="string" description="Proxy URL for the engine's outgoing HTTP traffic. Also used as a fallback when `HTTPS_PROXY` is not set. The lowercase `http_proxy` variable is also supported and takes precedence." />}}
 
