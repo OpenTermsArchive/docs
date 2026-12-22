@@ -20,7 +20,9 @@
     "lint:js": "eslint themes/opentermsarchive/assets/js/",
     "lint:markdown": "markdownlint *.md content/**/*.md",
     "start:dev": "npm run jsdoc && hugo serve --watch --logLevel debug --disableFastRender --ignoreCache",
-    "test": "npm run lint:markdown && npm run lint:css && npm run lint:js && npm run test:links",
+    "test": "npm run lint:markdown && npm run lint:css && npm run lint:js && npm run test:anchors && npm run test:links",
+    "pretest:anchors": "npm run build",
+    "test:anchors": "linkinator ./public --recurse --check-fragments --verbosity error --skip \"^(?!http://(localhost|127\\.0\\.0\\.1))\"",
     "pretest:links": "npm run build",
     "test:links": "linkinator ./public --recurse --verbosity error"
   },

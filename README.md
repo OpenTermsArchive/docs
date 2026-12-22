@@ -99,6 +99,12 @@ To check for broken links, run the following command:
 npm run test:links
 ```
 
+To check only internal links, including that the anchors they point to exist, run the following command:
+
+```sh
+npm run test:anchors
+```
+
 ### Generate collection metadata reference
 
 To generate collection metadata reference, run the following command:
