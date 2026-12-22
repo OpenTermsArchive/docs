@@ -11,12 +11,14 @@ As an example, see the [production configuration file](https://github.com/OpenTe
 
 ## Options
 
+<!-- markdownlint-disable MD037 -->
 {{< refItem
     name="trackingSchedule"
     type="string"
     description="Defines how often the engine should check for changes in terms. Uses standard cron syntax to set the schedule. By default, it runs every 12 hours at minute 30."
     default="30 */12 * * *"
 />}}
+<!-- markdownlint-enable MD037 -->
 
 {{< refItem
     name="collectionPath"
@@ -177,12 +179,14 @@ The dataset section configures how datasets are generated and stored. The latest
     required=true
 />}}
 
+<!-- markdownlint-disable MD037 -->
 {{< refItem
     name="dataset.exportSchedule"
     type="string"
     description="Cron expression for dataset generation. By default, it runs every Monday at 8:30 AM. If publishing to data.gouv.fr, remember to update the `datagouv.frequency` entry of the dataset publisher to match the actual generation frequency. Named `dataset.publishingSchedule` before engine v18."
     default="30 8 * * MON"
 />}}
+<!-- markdownlint-enable MD037 -->
 
 {{< refItem
     name="dataset.storagePath"
@@ -367,6 +371,7 @@ The following options configure the [issue reporter]({{< relref "collections/how
     required=true
 />}}
 
+<!-- markdownlint-disable MD037 -->
 {{< refItem
     anchorPrefix="issue-reporter"
     name="schedule"
@@ -374,6 +379,7 @@ The following options configure the [issue reporter]({{< relref "collections/how
     description="Cron expression of the checks for a new completed tracking run, when run with `--schedule`."
     default="*/15 * * * *"
 />}}
+<!-- markdownlint-enable MD037 -->
 
 {{< refItem
     anchorPrefix="issue-reporter"
@@ -481,6 +487,7 @@ The following options configure the [dataset publisher]({{< relref "collections/
     default="false"
 />}}
 
+<!-- markdownlint-disable MD037 -->
 {{< refItem
     anchorPrefix="dataset-publisher"
     name="schedule"
@@ -488,6 +495,7 @@ The following options configure the [dataset publisher]({{< relref "collections/
     description="Cron expression of the checks for a new dataset to publish, when run with `--schedule`."
     default="0 * * * *"
 />}}
+<!-- markdownlint-enable MD037 -->
 
 {{< refItem
     anchorPrefix="dataset-publisher"
