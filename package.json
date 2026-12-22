@@ -37,7 +37,7 @@
     "eslint": "^8.31.0",
     "eslint-config-airbnb-base": "^15.0.0",
     "jsdoc-to-markdown": "^9.1.1",
-    "linkinator": "^5.0.1",
+    "linkinator": "^8.1.0",
     "lucide": "^0.460.0",
     "markdownlint-cli": "^0.32.2",
     "simple-icons": "^13.17.0",
