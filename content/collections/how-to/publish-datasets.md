@@ -7,7 +7,7 @@ aliases:
 
 # How to publish datasets
 
-The [dataset publisher](https://github.com/OpenTermsArchive/dataset-publisher) module publishes the datasets of a collection to GitHub or GitLab releases and to [data.gouv.fr](https://www.data.gouv.fr/). It reads the latest dataset that the engine generates with [`ota dataset`]({{< relref "api/cli#publishing-dataset" >}}) and exposes through the [Collection API]({{< relref "api/collection" >}}), and publishes it to the platforms that do not hold it yet.
+The [dataset publisher](https://github.com/OpenTermsArchive/dataset-publisher) module publishes the datasets of a collection to GitHub or GitLab releases and to [data.gouv.fr](https://www.data.gouv.fr/). It reads the latest dataset that the engine generates with [`ota dataset`]({{< relref "api/cli#exporting-dataset" >}}) and exposes through the [Collection API]({{< relref "api/collection" >}}), and publishes it to the platforms that do not hold it yet.
 
 ## Prerequisites
 
