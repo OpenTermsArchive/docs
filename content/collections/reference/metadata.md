@@ -10,6 +10,7 @@ This reference documentation details all available metadata fields that can be s
 
 The examples given throughout this reference can be seen in context in the [complete metadata file](https://github.com/OpenTermsArchive/demo-declarations/blob/main/metadata.yml) and rendered in the [collection page](https://opentermsarchive.org/en/collections/demo/) of the Demo collection.
 
+<!-- markdownlint-disable MD037 -->
 <!-- GENERATED DOCUMENTATION DO NOT EDIT THE FOLLOWING SECTION MANUALLY -->
 ## Fields
 
@@ -65,12 +66,14 @@ The examples given throughout this reference can be seen in context in the [comp
     description="Detailed description of the collection"
     required=false
 >}}
+
 ```yaml
 The **Demo** collection tracks changes to the terms of use of services used by Open Terms Archive.
 
 This provides a reference collection for best practices and enables the Open Terms Archive Core Team to be a user of the software it produces.
 
 ```
+
 {{< /refItem >}}
 
 <!-- GENERATED DOCUMENTATION DO NOT EDIT THIS MANUALLY -->
@@ -159,6 +162,7 @@ This provides a reference collection for best practices and enables the Open Ter
     description="Internationalization of any of the Metadata properties (except i18n itself) for different language codes"
     required=false
 >}}
+
 ```yaml
 fr:
   name: Démo
@@ -169,6 +173,7 @@ fr:
       url: https://www.diplomatie.gouv.fr
 
 ```
+
 {{< /refItem >}}
 
 ---
@@ -210,7 +215,6 @@ fr:
     example="2023-12-01"
     required=false
 />}}
-
 
 ---
 
