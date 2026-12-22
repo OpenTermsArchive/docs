@@ -60,25 +60,11 @@ In these commands:
 
 {{< refItem name="ota dataset [--file <filename>]" description="Export the versions dataset into a ZIP file, stored in the directory defined by `dataset.storagePath` in the configuration (`./data/datasets` by default) alongside a `metadata.json` file describing it. The file name defaults to the dataset title, defined in the configuration, followed by the current date. Only the latest dataset is kept: previous archives in that directory are deleted." example="npx ota dataset --file dataset.zip" />}}
 
-The latest dataset is exposed by the [Collection API]({{< relref "api/collection" >}}).
+The latest dataset is exposed by the [Collection API]({{< relref "api/collection" >}}), from which the [dataset publisher](#publishing-datasets-to-platforms) module publishes it to GitHub or GitLab releases and to data.gouv.fr.
 
-The [dataset publisher](#publishing-datasets-to-platforms) module publishes it to GitHub or GitLab releases and to data.gouv.fr. The engine can also publish it itself, which the dataset publisher replaces:
+To export the dataset on the schedule defined by `dataset.exportSchedule` in the configuration:
 
-{{< refItem name="ota dataset --publish [--file <filename>]" description="Export and publish dataset to all configured platforms" example="npx ota dataset --publish" />}}
-
-The dataset can be published to multiple platforms simultaneously:
-
-- **GitHub releases**: Requires `OTA_ENGINE_GITHUB_TOKEN` environment variable
-- **GitLab releases**: Requires `OTA_ENGINE_GITLAB_RELEASES_TOKEN` environment variable (used only if GitHub token is not configured)
-- **data.gouv.fr**: Requires `OTA_ENGINE_DATAGOUV_API_KEY` environment variable. To set up data.gouv.fr publishing, see the options of the [`dataset.datagouv`]({{< relref "collections/reference/configuration#datagouvfr-publishing" >}}) configuration entry.
-
-These environment variables can be defined in a [`.env` file]({{< relref "collections/reference/environment-variables" >}}).
-
-> **Note**: If both GitHub and GitLab tokens are configured, GitHub takes precedence. data.gouv.fr can be used alongside either GitHub or GitLab.
-
-To export, and optionally publish, the dataset on the schedule defined by `dataset.exportSchedule` in the configuration:
-
-{{< refItem name="ota dataset --schedule [--publish] [--file <filename>]" description="Export, and optionally publish, the dataset on the schedule defined in the configuration" example="npx ota dataset --schedule --publish" />}}
+{{< refItem name="ota dataset --schedule [--file <filename>]" description="Export the dataset on the schedule defined in the configuration" example="npx ota dataset --schedule" />}}
 
 > **Note**: The `--remove-local-copy` option was removed in engine v16, as the local copy is now the reference dataset served by the Collection API. Remove it from the `dataset:schedule` script of the collection `package.json`, otherwise the command fails with an unknown option error.
 
