@@ -159,7 +159,7 @@ The logger section configures logging and error notification settings.
 
 ### Dataset
 
-The dataset section configures how datasets are generated, stored and published. The latest generated dataset is stored locally and exposed through the [Collection API]({{< relref "api/collection" >}}), from which the [dataset publisher]({{< relref "collections/how-to/publish-datasets" >}}) publishes it. The engine can also publish it itself to GitHub releases, GitLab releases, and/or data.gouv.fr with the `--publish` option of `ota dataset`, which the dataset publisher replaces. If both GitHub and GitLab tokens are configured, GitHub takes precedence.
+The dataset section configures how datasets are generated and stored. The latest generated dataset is exposed through the [Collection API]({{< relref "api/collection" >}}), from which the [dataset publisher]({{< relref "collections/how-to/publish-datasets" >}}) publishes it.
 
 {{< refItem
     name="dataset.title"
@@ -172,7 +172,7 @@ The dataset section configures how datasets are generated, stored and published.
 {{< refItem
     name="dataset.versionsRepositoryURL"
     type="string"
-    description="URL of the versions repository, linked from the README of the dataset, and in which the releases are created when the engine publishes the dataset with `--publish`."
+    description="URL of the versions repository, linked from the README of the dataset."
     example="https://github.com/OpenTermsArchive/contrib-versions"
     required=true
 />}}
@@ -180,7 +180,7 @@ The dataset section configures how datasets are generated, stored and published.
 {{< refItem
     name="dataset.exportSchedule"
     type="string"
-    description="Cron expression for dataset generation, and publishing when run with `--publish`. By default, it runs every Monday at 8:30 AM. If publishing to data.gouv.fr, remember to update the `datagouv.frequency` entry to match the actual generation frequency. Named `dataset.publishingSchedule` before engine v18."
+    description="Cron expression for dataset generation. By default, it runs every Monday at 8:30 AM. If publishing to data.gouv.fr, remember to update the `datagouv.frequency` entry of the dataset publisher to match the actual generation frequency. Named `dataset.publishingSchedule` before engine v18."
     default="30 8 * * MON"
 />}}
 
@@ -189,41 +189,6 @@ The dataset section configures how datasets are generated, stored and published.
     type="string"
     description="Path to the directory where the latest generated dataset archive is stored, alongside a `metadata.json` file describing it. This directory is managed by the engine, which deletes any `.zip` archive it does not reference at each generation, so it must not be shared with other files. Its content is exposed by the Collection API."
     default="./data/datasets"
-/>}}
-
-#### data.gouv.fr publishing
-
-The data.gouv.fr section configures publishing to the French government's open data platform when the engine publishes the dataset with `--publish`. Either `datasetId` or `organizationIdOrSlug` must be configured.
-
-{{< refItem
-    name="dataset.datagouv.datasetId"
-    type="string"
-    description="ID of an existing dataset on data.gouv.fr. Use this to publish to an existing dataset. Either this or `organizationIdOrSlug` is required."
-    example="6914a64b17a0a91bb0a61222"
-    required=true
-/>}}
-
-{{< refItem
-    name="dataset.datagouv.organizationIdOrSlug"
-    type="string"
-    description="ID or slug of the organization on data.gouv.fr. Use this to automatically create and publish a dataset. The dataset will be created with the title from `dataset.title` if it doesn't exist. Either this or `datasetId` is required."
-    example="open-terms-archive"
-    required=true
-/>}}
-
-{{< refItem
-    name="dataset.datagouv.frequency"
-    type="string"
-    description="Update frequency of the dataset. Used when creating or updating a dataset on data.gouv.fr. See [data.gouv.fr API](https://www.data.gouv.fr/api/1/datasets/frequencies/) for all allowed values."
-    example="weekly"
-    required=true
-/>}}
-
-{{< refItem
-    name="dataset.datagouv.useDemo"
-    type="boolean"
-    description="Set to `true` to use the demo.data.gouv.fr environment for testing."
-    default="false"
 />}}
 
 ### Collection API
