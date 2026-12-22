@@ -217,7 +217,7 @@ This section uses [Ansible Vault](https://docs.ansible.com/ansible/latest/vault_
 
 ## 7. Configure email notifications
 
-This section describes how to configure the engine to use a specific SMTP server to send email notifications when it encounters errors during the tracking process. This helps you stay informed about issues that need attention and allows you to restart the tracking process if needed.
+This section describes how to configure the engine and its modules to use a specific SMTP server to send email notifications when they encounter errors. This helps you stay informed about issues that need attention and allows you to restart the tracking process if needed.
 
 1. Get the SMTP credentials (host, port, username, password) from your email provider
 
@@ -235,23 +235,41 @@ This section describes how to configure the engine to use a specific SMTP server
 
    > **Note**: If port 587 is blocked by your hosting provider, you can try using 2525 as an alternative.
 
-3. Store the password in `deployment/.env`:
+3. Add the same `smtp` entry to the `logger` key of `@opentermsarchive/issue-reporter` and `@opentermsarchive/dataset-publisher`, along with the recipient and sender of their error emails:
+
+   ```json
+      "logger": {
+         "sendMailOnError": {
+            "to": "<recipient>",
+            "from": "<sender>"
+         },
+         "smtp": {
+            "host": "<smtp_host>",
+            "port": <smtp_port>,
+            "username": "<smtp_username>"
+         }
+      },
+   ```
+
+4. Store the password in `deployment/.env`, for the engine and each module:
 
    ```shell
    OTA_ENGINE_SMTP_PASSWORD=your_smtp_key
+   OTA_ISSUE_REPORTER_SMTP_PASSWORD=your_smtp_key
+   OTA_DATASET_PUBLISHER_SMTP_PASSWORD=your_smtp_key
    ```
 
    > **Note**: To decrypt the file encrypted in a previous step in order to add the password, run `ansible-vault decrypt .env`
 
-4. Encrypt the `.env` file:
+5. Encrypt the `.env` file:
 
    ```shell
    ansible-vault encrypt .env
    ```
 
 {{< showIfParam "ota" >}}
-5. Create a new SMTP key in Brevo and name it "<collection_name> collection"
-6. Back up the key in the shared password database by creating an entry titled "SMTP Key" in the collection folder and storing the credentials in this entry
+6. Create a new SMTP key in Brevo and name it "<collection_name> collection"
+7. Back up the key in the shared password database by creating an entry titled "SMTP Key" in the collection folder and storing the credentials in this entry
 {{< /showIfParam >}}
 
 ## 8. Test the deployment
