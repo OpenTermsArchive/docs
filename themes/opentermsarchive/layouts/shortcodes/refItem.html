@@ -16,13 +16,13 @@
     <code>{{ $name }}</code>
     <span class="refItem-type">{{ $type }}</span>
     {{ with $required }}
-    <span class="refItem-required">{{ if eq . true }}required{{ else }}{{ . | markdownify }}{{ end }}</span>
+    <span class="refItem-required">{{ if eq . true }}required{{ else }}{{ . | $.Page.RenderString }}{{ end }}</span>
     {{ end }}
     <a class="refItem-anchor" href="#ref-{{ $anchorID }}">
       <i class="refItem-anchor-icon icon" data-lucide="link"></i>
     </a>
   </div>
-  <div class="refItem-description">{{ $description | markdownify | safeHTML }}</div>
+  <div class="refItem-description">{{ $description | $.Page.RenderString | safeHTML }}</div>
   <div class="refItem-details refItem-details__{{ if .Inner }}full{{ end }}">
     {{ if $default }}
       <div class="refItem-default">
@@ -43,14 +43,14 @@
     {{ if or $example .Inner }}
       <div class="refItem-example"><span class="refItem-label">Example</span>
         {{ if .Inner }}
-          {{ .Inner | markdownify }}
+          {{ .Inner | $.Page.RenderString }}
         {{ else }}
           <code>{{ $example }}</code>
         {{ end }}
       </div>
     {{ end }}
     {{ if $reference }}
-      <div class="refItem-reference"><span class="refItem-label">Reference</span>{{ $reference | markdownify }}</div>
+      <div class="refItem-reference"><span class="refItem-label">Reference</span>{{ $reference | $.Page.RenderString }}</div>
     {{ end }}
   </div>
 </div>

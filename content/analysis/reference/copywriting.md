@@ -24,7 +24,7 @@ followed by the following metadata elements:
 
 and contains:
 - a [body text](#body-text);
-- an optional [context](#contextualisation-optional).
+- an optional [context](#context-optional).
 
 Each of these components is explained in detail below.
 
