@@ -46,6 +46,7 @@ This guide explains how to configure GitHub teams and permissions for a new coll
 ## Verification
 
 After completing these steps, verify that:
+
 - The team appears in the organization's teams list
 - Team members can access all repositories with appropriate permissions
 - The Bots team has write access to all repositories

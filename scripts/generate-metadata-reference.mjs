@@ -90,9 +90,11 @@ ${indent}    type="${propertyType}"
 ${indent}    description="${description.replace(/"/g, '\\"')}"
 ${allowedValues}${indent}    required=${requiredProperties.includes(propertyName)}
 ${indent}>}}
+
 \`\`\`yaml
 ${multilineExample}
 \`\`\`
+
 ${indent}{{< /refItem >}}
 `;
   }
@@ -175,8 +177,7 @@ function generateMarkdown(spec) {
 
       return '';
     })
-    .filter(section => section) // Remove empty sections
-    .join('\n');
+    .join('');
 
   return mainConfigOptions + nestedSections;
 }

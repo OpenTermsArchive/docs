@@ -21,5 +21,4 @@ The Open Terms Archive Community Call is a monthly online meeting for and by the
 - Duration: 1 hour
 - Join link: [https://meet.jit.si/OpenTermsArchiveCommunityCall](https://meet.jit.si/OpenTermsArchiveCommunityCall)
 
-
 This information is given for guidance only and may change according to the availability of the organisers and participants. Follow Open Terms Archive on [Mastodon]({{< param mastodon.url >}}) or [LinkedIn]({{< param linkedin.url >}}) for announcements about upcoming calls.

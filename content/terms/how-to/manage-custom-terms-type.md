@@ -5,7 +5,7 @@ weight: 4
 
 # How to manage a custom terms type
 
-When tracking terms and conditions across different services, you might encounter situations where a service uses terms types that aren't yet supported by Open Terms Archive. 
+When tracking terms and conditions across different services, you might encounter situations where a service uses terms types that aren't yet supported by Open Terms Archive.
 
 This guide will help you handle these custom terms types effectively, whether you're working on a new collection or expanding an existing one.
 

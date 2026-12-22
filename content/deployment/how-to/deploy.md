@@ -141,6 +141,7 @@ This section uses [Ansible Vault](https://docs.ansible.com/ansible/latest/vault_
    - Create a new secret named `ANSIBLE_VAULT_KEY` and paste the same password into it.
 
    > **Note**: The same vault key is used in two places:
+   >
    > - Locally as `vault.key` to encrypt/decrypt files during development
    > - In GitHub Actions as `ANSIBLE_VAULT_KEY` to decrypt files during automated deployment
 
@@ -286,6 +287,7 @@ This section describes how to configure the engine and its modules to use a spec
    ```
 
    > **Note**: The local deployment will only work if your personal SSH key is authorized to connect to the deployment user on the server. If you haven't done this yet, follow these steps:
+   >
    > 1. On your local machine, copy your public SSH key
    > 2. Connect to the server and paste the key at the end of the `/home/<deployment_user>/.ssh/authorized_keys` file
 

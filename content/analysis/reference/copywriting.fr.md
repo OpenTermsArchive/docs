@@ -15,15 +15,18 @@ Les mémos sont de courtes explications sur un changement observé dans les cond
 ## Structure
 
 Un mémo se compose :
+
 - d’un [titre](#titre) ;
 
 suivi des éléments de métadonnées suivants :
+
 - un [nom de service](#nom-du-service) ;
 - un [type de termes](#type-de-termes) ;
 - une [date de modification](#date-de-modification) ;
 - un [thème](#thème-facultatif) facultatif ;
 
 et contient :
+
 - un [corps de texte](#corps-de-texte) ;
 - un [contexte](#contexte-facultatif) facultatif.
 
@@ -148,7 +151,7 @@ Source : [Mémo du 23 juin 2022, Édition France Élections](https://sh1.sendin
 
 > **Midjourney renforce ses politiques sur les atteintes à la propriété intellectuelle**
 >
-> *Midjourney ▪ Terms of Service ▪ 23 décembre 2023 ▪ Droit d’auteur*
+> _Midjourney ▪ Terms of Service ▪ 23 décembre 2023 ▪ Droit d’auteur_
 >
 > Midjourney a introduit une [interdiction](https://github.com/OpenTermsArchive/GenAI-versions/commit/2cb30a2b4b338a4dffbeab9add8262cec78a3062) explicite concernant la violation des droits de propriété intellectuelle d’autrui dans ses conditions de disponibilité et de qualité du service, en mentionnant la possibilité d’actions en justice et d’une exclusion définitive du service.
 >

@@ -22,12 +22,14 @@ By the end, you'll have tracked a service's privacy policy. You will also have a
 ### Step 1: Set up the directory structure
 
 1. Create a new directory:
+
     ```bash
     mkdir ota-tutorial-declarations
     cd ota-tutorial-declarations
     ```
 
 2. Create a `declarations` directory inside the project. This is where you will declare the service and terms you want to track:
+
     ```bash
     mkdir declarations
     ```
@@ -74,11 +76,13 @@ For this tutorial, we will use the Privacy Policy of Open Terms Archive as an ex
 ### Step 3: Install and run the engine
 
 1. Install the Open Terms Archive engine:
+
     ```bash
     npm install --save @opentermsarchive/engine
     ```
 
 2. Start a one time tracking of the declared terms:
+
     ```bash
     npx ota track
     ```
@@ -86,4 +90,3 @@ For this tutorial, we will use the Privacy Policy of Open Terms Archive as an ex
 3. Verify the results by checking the extracted version in `./data/versions/Open Terms Archive/Privacy Policy.md` file, which should contain only the meaningful content of the Privacy Policy in Markdown format.
 
 Congratulations! You have tracked your first terms locally.
-
