@@ -7,7 +7,7 @@ weight: 5
 
 This reference documentation outlines the different status levels that a collection can have within the system. Understanding these statuses is crucial for users to assess a collection's quality and reliability.
 
-### Active
+## Active
 
 The optimal operational state for a collection.
 
@@ -17,7 +17,7 @@ The optimal operational state for a collection.
 
 ---
 
-### Abandoned
+## Abandoned
 
 Collection may be functional but shows clear signs of neglect.
 
@@ -27,7 +27,7 @@ Collection may be functional but shows clear signs of neglect.
 
 ---
 
-### Terminated
+## Terminated
 
 Collection has voluntarily ceased all operational activities.
 
